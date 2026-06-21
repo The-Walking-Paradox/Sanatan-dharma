@@ -2085,7 +2085,7 @@ const DEFAULTS={
   sdt:{ name:'Krishna, Bhagavad Gita', statement:'Whatever happened, happened for the good. Whatever is happening, is happening for the good. Whatever will happen, will also happen for the good.', statement2:'' }
 };
 /* ============================ STATE ============================ */
-const d={ lang:'en', format:'916', page:'twp', name:'Marcus Aurelius', statement:"You have power over your mind — not outside events. Realize this, and you will find strength.",
+const d={ lang:'en', format:'916', page:'twp', showSafeGuide:true, name:'Marcus Aurelius', statement:"You have power over your mind — not outside events. Realize this, and you will find strength.",
   statement2:'', font:'mukta', color:'black', photoImg:null };
 
 const cv=document.getElementById('card'); const ctx=cv.getContext('2d');
@@ -2154,23 +2154,31 @@ function wrapLines(c,text,maxW){ if(!text)return[]; const words=String(text).spl
   for(const w of words){ const test=cur?cur+' '+w:w; if(c.measureText(test).width>maxW && cur){ lines.push(cur); cur=w; } else cur=test; }
   if(cur) lines.push(cur); return lines; }
 
-function footer(c,W,H,page){ fHead(c,26,600); c.textAlign='left'; const t=(PAGES[page]||PAGES.twp).name; const w=c.measureText(t).width;
-  c.fillStyle='rgba(35,30,25,0.42)'; c.fillText(t,W/2-w/2,H-128); }
+/* ============================ SAFE ZONE (TikTok/Reels/Stories UI overlay) ============================ */
+function safeZone(W,H){
+  if(H===H1){ const top=H*0.07,bottom=H*0.09,left=W*0.07,right=W*0.07; return {top,bottom,left,right,cx:left+(W-left-right)/2,cw:W-left-right}; }
+  // 9:16 — right column (like/comment/bookmark icons) + bottom block (username/caption/hashtags/sound) get covered by platform UI
+  const top=H*0.085, bottom=H*0.205, left=W*0.065, right=W*0.155;
+  return {top,bottom,left,right,cx:left+(W-left-right)/2,cw:W-left-right};
+}
+
+function footer(c,W,H,page){ const sz=safeZone(W,H); fHead(c,26,600); c.textAlign='left'; const t=(PAGES[page]||PAGES.twp).name; const w=c.measureText(t).width;
+  c.fillStyle='rgba(35,30,25,0.42)'; c.fillText(t,sz.cx-w/2,H-sz.bottom+sz.bottom*0.32); }
 
 /* ============================ LAYOUT ============================ */
 function fitAndRender(c,W,H,topF,botF,buildFn,opt){
-  opt=opt||{}; const reveal=opt.reveal==null?1:opt.reveal; const dy=opt.dy||0;
+  opt=opt||{}; const reveal=opt.reveal==null?1:opt.reveal; const dy=opt.dy||0; const CX=(opt.cx!=null)?opt.cx:W/2;
   const top=H*topF, bot=H*(1-botF), avail=bot-top;
   let s=1, b=buildFn(s);
   if(b.total>avail){ s=Math.max(0.55,avail/b.total); b=buildFn(s); if(b.total>avail){ s=Math.max(0.48,s*avail/b.total); b=buildFn(s); } }
   let y=top+Math.max(0,(avail-b.total))/2;
   c.save(); c.globalAlpha=clamp(reveal,0,1); c.translate(0,dy);
-  for(const bl of b.blocks){ y+=bl.gap||0; bl.draw(W/2,y,s); y+=bl.h; }
+  for(const bl of b.blocks){ y+=bl.gap||0; bl.draw(CX,y,s); y+=bl.h; }
   c.restore();
 }
 function assemble(parts){ const blocks=[].concat.apply([],parts); let total=0; blocks.forEach(b=>total+=(b.gap||0)+b.h); return {blocks,total}; }
 
-function build(c,d,s,W,H){ const parts=[]; const R=H===H1?130*s:168*s;
+function build(c,d,s,W,H){ const parts=[]; const R=H===H1?130*s:168*s; const sz=safeZone(W,H);
   parts.push([{gap:0,h:R*2+10*s,draw:(cx,y)=>{ const ccy=y+R;
     c.save(); c.beginPath(); c.arc(cx,ccy,R,0,Math.PI*2); c.closePath();
     if(d.photoImg){ c.clip(); const img=d.photoImg; const ir=img.width/img.height; let dw,dh;
@@ -2182,10 +2190,10 @@ function build(c,d,s,W,H){ const parts=[]; const R=H===H1?130*s:168*s;
     c.strokeStyle='rgba(120,90,40,0.45)'; c.lineWidth=4*s; c.beginPath(); c.arc(cx,ccy,R+2*s,0,Math.PI*2); c.stroke(); }}]);
   fHead(c,(H===H1?42:50)*s,800); const sf=c.font;
   parts.push([{gap:26*s,h:62*s,draw:(cx,y)=>{ c.font=sf; c.textAlign='left'; const t=(d.name||'')+STR[d.lang].sayLine+' 🗣️'; const w=c.measureText(t).width; c.fillStyle='#9E2B25'; c.fillText(t,cx-w/2,y+44*s); }}]);
-  setTextFont(c,(H===H1?46:58)*s,d.font||'mukta',d.lang); const st1=wrapLines(c,d.statement||'',W*(H===H1?0.78:0.84)); const f1=c.font; const lh1=(H===H1?46:58)*s*1.42;
+  setTextFont(c,(H===H1?46:58)*s,d.font||'mukta',d.lang); const st1=wrapLines(c,d.statement||'',sz.cw*(H===H1?0.92:0.94)); const f1=c.font; const lh1=(H===H1?46:58)*s*1.42;
   parts.push([{gap:48*s,h:st1.length*lh1,draw:(cx,y)=>{ c.font=f1; c.textAlign='left'; c.fillStyle=(TEXTCOLORS[d.color]||TEXTCOLORS.black).c;
     st1.forEach((l,j)=>{ const w=c.measureText(l).width; c.fillText(l,cx-w/2,y+(H===H1?46:58)*s*0.82+j*lh1); }); }}]);
-  if(d.statement2){ setTextFont(c,(H===H1?36:44)*s,d.font||'mukta',d.lang); const st2=wrapLines(c,d.statement2,W*0.76); const f2=c.font; const lh2=(H===H1?36:44)*s*1.4;
+  if(d.statement2){ setTextFont(c,(H===H1?36:44)*s,d.font||'mukta',d.lang); const st2=wrapLines(c,d.statement2,sz.cw*0.88); const f2=c.font; const lh2=(H===H1?36:44)*s*1.4;
     parts.push([{gap:42*s,h:st2.length*lh2,draw:(cx,y)=>{ c.font=f2; c.textAlign='left'; c.fillStyle='rgba(40,35,25,0.78)';
       st2.forEach((l,j)=>{ const w=c.measureText(l).width; c.fillText(l,cx-w/2,y+(H===H1?36:44)*s*0.82+j*lh2); }); }}]); }
   parts.push([{gap:(H===H1?44:62)*s,h:(H===H1?80:108)*s,draw:(cx,y)=>{ fDev(c,(H===H1?78:102)*s); c.textAlign='left'; const t='🙏'; const w=c.measureText(t).width; c.fillText(t,cx-w/2,y+(H===H1?70:92)*s); }}]);
@@ -2193,9 +2201,14 @@ function build(c,d,s,W,H){ const parts=[]; const R=H===H1?130*s:168*s;
 
 function curH(){ return d.format==='11'?H1:H9; }
 function renderTo(c,W,H){ c.clearRect(0,0,W,H); c.drawImage(getBg(H,d.page),0,0);
-  const tf=H===H1?0.07:0.05, bf=H===H1?0.09:0.075;
-  fitAndRender(c,W,H,tf,bf,(s)=>build(c,d,s,W,H),{reveal:1,dy:0}); footer(c,W,H,d.page); }
-function renderPreview(){ const H=curH(); cv.height=H; renderTo(ctx,W,H); }
+  const sz=safeZone(W,H);
+  fitAndRender(c,W,H,sz.top/H,sz.bottom/H,(s)=>build(c,d,s,W,H),{reveal:1,dy:0,cx:sz.cx}); footer(c,W,H,d.page); }
+function drawSafeGuide(c,W,H){ const sz=safeZone(W,H); c.save();
+  c.fillStyle='rgba(255,70,70,0.16)';
+  c.fillRect(W-sz.right,0,sz.right,H); c.fillRect(0,H-sz.bottom,W,sz.bottom); c.fillRect(0,0,W,sz.top); c.fillRect(0,0,sz.left,H);
+  c.strokeStyle='rgba(110,255,230,0.9)'; c.lineWidth=3; c.setLineDash([14,10]);
+  c.strokeRect(sz.left,sz.top,W-sz.left-sz.right,H-sz.top-sz.bottom); c.setLineDash([]); c.restore(); }
+function renderPreview(forExport){ const H=curH(); cv.height=H; renderTo(ctx,W,H); if(!forExport && d.showSafeGuide) drawSafeGuide(ctx,W,H); }
 
 /* ============================ PANEL / UI ============================ */
 const panel=document.getElementById('panel');
@@ -2227,6 +2240,11 @@ function buildPanel(){ panel.innerHTML=''; const S=STR[d.lang];
     buildPanel(); renderPreview(); applyUIStrings(); }));
   panel.appendChild(selectField(S.lang,[{v:'en',n:'English'},{v:'ne',n:'नेपाली'}],d.lang,v=>{ d.lang=v; buildPanel(); renderPreview(); applyUIStrings(); }));
   panel.appendChild(selectField(S.format,[{v:'916',n:'9:16 (Story/Reel)'},{v:'11',n:'1:1 (Feed)'}],d.format,v=>{ d.format=v; renderPreview(); document.getElementById('btnVid').style.display=(d.format==='11')?'none':''; }));
+  (function(){ const wrap=document.createElement('div'); wrap.className='field'; wrap.style.cssText='flex-direction:row;align-items:center;gap:8px;';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=(d.showSafeGuide!==false); cb.style.cssText='width:18px;height:18px;accent-color:var(--accent);';
+    cb.onchange=()=>{ d.showSafeGuide=cb.checked; renderPreview(); };
+    const l=document.createElement('label'); l.textContent='Show Safe Zone guide (editor only)'; l.style.cssText='color:var(--accent);font-size:12px;';
+    wrap.appendChild(cb); wrap.appendChild(l); panel.appendChild(wrap); })();
   panel.appendChild(photoUpload());
   panel.appendChild(fld(S.name,d.name,v=>{d.name=v;renderPreview();}));
   panel.appendChild(selectField(S.font,Object.keys(TEXTFONTS).map(k=>({v:k,n:TEXTFONTS[k].n})),d.font,v=>{d.font=v;renderPreview();}));
@@ -2305,7 +2323,7 @@ function openImageSaver(blob,name,mime,ext){ if(lastUrl){URL.revokeObjectURL(las
   vdl.href=lastUrl; vdl.download=name; vdl.textContent=S.dl; vdl.style.display='block'; }
 
 document.getElementById('btnPng').onclick=()=>{ try{
-  renderPreview(); const name='twp-bhanai.png';
+  renderPreview(true); const name='twp-bhanai.png';
   cv.toBlob(b=>{ if(b) openImageSaver(b,name,'image/png','png'); }, 'image/png');
   }catch(e){ flash((e&&e.message)||String(e)); } };
 
@@ -2365,8 +2383,8 @@ async function encodeWebM(fps,dur){
 
 function drawVideoFrame(tSec,dur){ vctx.clearRect(0,0,W,H9);
   const zoom=1+0.04*(tSec/dur); const bg=getBg(H9,d.page); vctx.save(); vctx.translate(W/2,H9*0.46); vctx.scale(zoom,zoom); vctx.translate(-W/2,-H9*0.46); vctx.drawImage(bg,0,0); vctx.restore();
-  const reveal=clamp((tSec-0.1)/0.5,0,1); const dy=(1-reveal)*36;
-  fitAndRender(vctx,W,H9,0.05,0.075,(s)=>build(vctx,d,s,W,H9),{reveal,dy}); footer(vctx,W,H9,d.page); }
+  const reveal=clamp((tSec-0.1)/0.5,0,1); const dy=(1-reveal)*36; const sz=safeZone(W,H9);
+  fitAndRender(vctx,W,H9,sz.top/H9,sz.bottom/H9,(s)=>build(vctx,d,s,W,H9),{reveal,dy,cx:sz.cx}); footer(vctx,W,H9,d.page); }
 
 function finishVideo(){ const S=STR[d.lang]; vbar.style.width='100%'; lastUrl=URL.createObjectURL(lastBlob);
   vtitle.textContent=S.vidReady; vstatus.textContent=(lastExt==='mp4'?'MP4':'WebM')+' · '+(lastBlob.size/1048576).toFixed(1)+' MB';

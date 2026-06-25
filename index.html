@@ -1,36 +1,31 @@
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>विधि चक्र · Content Studio</title>
+<title>Sanatan Dharma Tok · Bhanai Card Maker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Mukta:wght@500;600;700;800&family=Baloo+2:wght@500;600;700&family=Rozha+One&family=Kalam:wght@400;700&family=Khand:wght@500;600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Mukta:wght@500;600;700;800&family=Baloo+2:wght@500;600;700&family=Rozha+One&family=Kalam:wght@400;700&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --base-0:#0A0E27; --base-1:#1A1F4D;
-    --ink:#F0E6D2; --ink-muted:#8B92B8;
-    --gold:#D4AF37; --gold-hi:#E8C766; --gold-deep:#9C7A1E;
-    --line:rgba(212,175,55,.22);
+    --base-0:#0E0F13; --base-1:#1A1C22;
+    --ink:#ECE8DE; --ink-muted:#8E8C86;
+    --accent:#C99A4B; --accent-hi:#E0B868; --accent-deep:#8A6A2E;
+    --line:rgba(201,154,75,.22);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;}
-  html,body{background:#05060f;color:var(--ink);font-family:'Philosopher',sans-serif;}
+  html,body{background:#070708;color:var(--ink);font-family:'EB Garamond',serif;}
   body{display:flex;flex-direction:column;align-items:center;padding:14px 14px calc(48px + env(safe-area-inset-bottom));gap:14px;min-height:100vh;}
 
   header{text-align:center;margin-top:4px;}
-  header .ey{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.85;}
-  header h1{font-family:'Tiro Devanagari Sanskrit',serif;font-size:25px;font-weight:400;margin-top:3px;}
+  header .ey{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);opacity:.85;}
+  header h1{font-family:'EB Garamond',serif;font-style:italic;font-size:25px;font-weight:500;margin-top:3px;}
   header p{font-family:'EB Garamond',serif;font-size:12px;color:var(--ink-muted);margin-top:1px;}
-
-  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:380px;}
-  .tab{font-family:'Tiro Devanagari Sanskrit',serif;font-size:14px;padding:7px 13px;border-radius:999px;
-    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink-muted);cursor:pointer;}
-  .tab.on{background:linear-gradient(135deg,var(--gold),var(--gold-hi));color:#1a1405;border-color:transparent;font-weight:700;}
 
   .stage{width:100%;max-width:330px;}
   .frame{position:relative;width:100%;border-radius:14px;overflow:hidden;
-    box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.16);}
+    box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(201,154,75,.16);}
   .frame.r916{aspect-ratio:1080/1920;}
   .frame.r11{aspect-ratio:1/1;}
   canvas{display:block;width:100%;height:100%;}
@@ -38,87 +33,74 @@
   .panel{width:100%;max-width:360px;display:flex;flex-direction:column;gap:11px;}
   .sec-title{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-muted);margin:2px 0 -2px;}
   .field{display:flex;flex-direction:column;gap:5px;}
-  .field>label{font-size:12px;letter-spacing:.5px;color:var(--gold);opacity:.9;}
-  input,textarea{font-family:'Tiro Devanagari Sanskrit',serif;font-size:15px;color:var(--ink);
+  .field>label{font-size:12px;letter-spacing:.5px;color:var(--accent);opacity:.9;}
+  input,textarea,select{font-family:'EB Garamond',serif;font-size:15px;color:var(--ink);
     background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:9px 11px;resize:vertical;line-height:1.55;width:100%;}
-  input:focus,textarea:focus{outline:none;border-color:var(--gold);background:rgba(212,175,55,.06);}
-  .row{display:flex;gap:8px;align-items:flex-start;}
-  .row .num{font-family:'Tiro Devanagari Sanskrit',serif;color:var(--gold);font-size:17px;padding-top:9px;width:20px;text-align:center;flex:0 0 auto;}
-  .row .x{flex:0 0 auto;width:30px;height:30px;margin-top:6px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink-muted);font-size:16px;cursor:pointer;}
-  .mini{font-size:13px;padding:8px 10px;border-radius:9px;border:1px dashed var(--line);background:transparent;color:var(--gold);cursor:pointer;font-family:'Philosopher';letter-spacing:.5px;}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);background:rgba(201,154,75,.06);}
   .btns{display:flex;flex-wrap:wrap;gap:8px;}
-  .btn{flex:1 1 auto;font-family:'Philosopher';font-size:14px;letter-spacing:.5px;border:none;border-radius:10px;padding:13px 10px;cursor:pointer;
-    background:linear-gradient(135deg,var(--gold),var(--gold-hi));color:#1a1405;font-weight:700;min-width:46%;}
+  .btn{flex:1 1 auto;font-family:'EB Garamond';font-style:italic;font-size:14px;letter-spacing:.5px;border:none;border-radius:10px;padding:13px 10px;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent-hi));color:#1a1405;font-weight:700;min-width:46%;}
   .btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);font-weight:400;}
   .btn:active{transform:translateY(1px);}
-  .quiz-q{border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:7px;background:rgba(255,255,255,.02);}
-  .opt{display:flex;gap:7px;align-items:center;}
-  .opt .pick{width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-muted);font-size:12px;cursor:pointer;}
-  .opt .pick.on{background:#2E7D32;border-color:#2E7D32;color:#fff;font-weight:700;}
   .note{font-family:'EB Garamond',serif;font-size:12.5px;color:var(--ink-muted);text-align:center;line-height:1.5;}
   .hint{font-size:11.5px;color:var(--ink-muted);}
 
-  /* modal */
-  .modal{position:fixed;inset:0;background:rgba(4,5,12,.92);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;}
+  .modal{position:fixed;inset:0;background:rgba(4,4,6,.92);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;}
   .modal.on{display:flex;}
   .modal .box{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px;align-items:center;}
   .modal video{width:60%;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.6);}
-  .modal h3{font-family:'Tiro Devanagari Sanskrit';font-weight:400;font-size:18px;text-align:center;}
+  .modal h3{font-family:'EB Garamond';font-style:italic;font-weight:500;font-size:18px;text-align:center;}
   .modal .status{font-size:13px;color:var(--ink-muted);text-align:center;min-height:18px;}
-  .modal a.dl{font-size:13px;color:var(--gold);text-decoration:underline;}
   .bar{width:100%;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;}
-  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-hi));}
   textarea.copybox{font-family:'EB Garamond',serif;font-size:13px;}
 </style>
 </head>
 <body>
   <header>
     <div class="ey">Content Studio</div>
-    <h1>विधि चक्र</h1>
-    <p>@vidhichakra · Sanatan Dharma · Vedic Jyotish</p>
+    <h1 id="pageName">Sanatan Dharma Tok</h1>
+    <p id="pageTag">Bhanai · Quote Card Maker</p>
   </header>
-
-  <div class="tabs" id="tabs"></div>
 
   <div class="stage"><div class="frame r916" id="frameWrap"><canvas id="card" width="1080" height="1920"></canvas></div></div>
 
   <div class="btns" style="max-width:360px;width:100%;">
-    <button class="btn" id="btnPng">PNG डाउनलोड</button>
-    <button class="btn ghost" id="btnVid">🎬 भिडियो (MP4)</button>
+    <button class="btn" id="btnPng">Download PNG</button>
+    <button class="btn ghost" id="btnVid">🎬 Video (MP4)</button>
   </div>
 
   <div class="panel" id="panel"></div>
 
   <div class="panel">
-    <div class="sec-title">AI सहायता · content tools</div>
+    <div class="sec-title" id="toolsHead">AI Assist · content tools</div>
     <div class="btns">
-      <button class="btn ghost" id="btnPrompt">📋 AI Prompt कपी</button>
+      <button class="btn ghost" id="btnPrompt">📋 Copy AI Prompt</button>
       <button class="btn ghost" id="btnPaste">📥 Smart Paste</button>
-      <button class="btn ghost" id="btnCap">✍️ Caption बनाउनुहोस्</button>
-      <button class="btn ghost" id="btnReel">🎙️ Reel Script</button>
+      <button class="btn ghost" id="btnCap">✍️ Generate Caption</button>
     </div>
-    <textarea id="ioBox" class="copybox" rows="4" placeholder="यहाँ AI को जवाफ टाँस्नुहोस् → तल 'फिल्ड भर्नुहोस्' थिच्नुहोस्…"></textarea>
-    <button class="btn" id="btnParse" style="width:100%;">✨ माथिको जवाफबाट फिल्ड भर्नुहोस् (Parse)</button>
-    <div class="hint" id="ioHint">सुझाव: माथिको बटनले Nepali prompt कपी गर्छ → ChatGPT/Gemini मा टाँस्नुहोस् → जवाफ यहाँ टाँसेर "फिल्ड भर्नुहोस्" थिच्नुहोस्।</div>
+    <textarea id="ioBox" class="copybox" rows="4" placeholder="Paste the AI's reply here → tap 'Fill Fields' below…"></textarea>
+    <button class="btn" id="btnParse" style="width:100%;">✨ Fill Fields from Reply</button>
+    <div class="hint" id="ioHint">Tip: tap 'Copy AI Prompt' → paste into ChatGPT/Gemini → paste its reply here → tap 'Fill Fields'.</div>
   </div>
 
-  <p class="note">सबै कार्ड iPhone को Photos मा सिधै सेभ हुन्छन्। भिडियो बनाएपछि "Save to Photos" थिच्नुहोस्।</p>
+  <p class="note" id="noteP">Cards save straight to Photos on iPhone. After making a video, tap "Save to Photos".</p>
 
-  <!-- video modal -->
   <div class="modal" id="vmodal">
     <div class="box">
-      <h3 id="vtitle">भिडियो बन्दैछ…</h3>
+      <h3 id="vtitle">Preparing video…</h3>
       <div class="bar" id="vbarwrap"><i id="vbar"></i></div>
-      <div class="status" id="vstatus">तयारी हुँदैछ…</div>
+      <div class="status" id="vstatus">Preparing…</div>
       <video id="vpreview" playsinline muted loop controls style="display:none;"></video>
       <img id="vimg" alt="card" style="display:none;width:62%;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.6);">
       <button class="btn" id="vsave" style="display:none;">📲 Save / Share</button>
-      <a class="btn ghost" id="vdl" style="display:none;text-decoration:none;text-align:center;" download="vidhi-chakra.mp4">⬇️ डाउनलोड (फोनमा सेभ)</a>
-      <button class="btn ghost" id="vclose">बन्द गर्नुहोस्</button>
+      <a class="btn ghost" id="vdl" style="display:none;text-decoration:none;text-align:center;" download="sdt-bhanai.mp4">⬇️ Download / Save</a>
+      <button class="btn ghost" id="vclose">Close</button>
     </div>
   </div>
 
 <script>
+"use strict";
 "use strict";
 var Mp4Muxer = (() => {
   var __defProp = Object.defineProperty;
@@ -2025,788 +2007,380 @@ If you want to offset all timestamps of a track such that the first one is zero,
 if (typeof module === "object" && typeof module.exports === "object") Object.assign(module.exports, Mp4Muxer)
 
 </script>
-
 <script>
 (function(){
 "use strict";
 
 /* ============================ CORE ============================ */
-const W = 1080, H9 = 1920, H1 = 1080;
-const C = {
-  base0:'#0A0E27', base1:'#1A1F4D',
-  hero:'#FFFAF0', ink:'#F3ECDB', inkSoft:'#D9CFB6', muted:'#8B92B8',
-  gold:'#D4AF37', goldHi:'#F0CF6B', goldDeep:'#9C7A1E',
-  krishna0:'#0C1647', krishna1:'#26408C', green:'#1F7A36', greenHi:'#74E07C'
-};
+const W=1080, H9=1920, H1=1080;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const DEV=['१','२','३','४','५','६','७','८'];
-const ABCD=['A','B','C','D'];
-const KAKHA=['क','ख','ग','घ'];
-const JCOL=['#26367A','#B0341F','#1B6E38','#6B4A1E','#5A3E8E'];
-const OPTC=['#D4AF37','#3BA7A0','#D873A0','#8E86E0'];
-const OPTB=['rgba(212,175,55,0.55)','rgba(59,167,160,0.55)','rgba(216,115,160,0.55)','rgba(142,134,224,0.55)'];
 const UA=navigator.userAgent||'';
 const isIOS=/iPad|iPhone|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isAndroid=/Android/.test(UA);
-function platformHint(kind){ if(isIOS) return kind==='photo'?'तस्बिर लामो थिच्नुहोस् → Save to Photos, वा Share बटन।':'Share बटन थिच्नुहोस् → Save Video।'; if(isAndroid) return kind==='photo'?'⬇️ डाउनलोड थिच्नुहोस् → Gallery/Downloads मा सेभ। वा Share → Gallery।':'⬇️ डाउनलोड थिच्नुहोस् → फोनमा सेभ। वा Share → Gallery/Photos।'; return 'डाउनलोड वा Share प्रयोग गर्नुहोस्।'; }
-const devNum=n=>String(n).split('').map(d=>'०१२३४५६७८९'[+d]||d).join('');
 
-const cv = document.getElementById('card');
-const ctx = cv.getContext('2d');
-const vcv = document.createElement('canvas'); vcv.width=W; vcv.height=H9;
-const vctx = vcv.getContext('2d');
-const bgCache={};
+const TEXTFONTS={
+  mukta:{n:'Modern · Mukta',fam:'Mukta',w:'600'},
+  baloo:{n:'Bold Round · Baloo 2',fam:'Baloo 2',w:'600'},
+  rozha:{n:'Elegant · Rozha One',fam:'Rozha One',w:'400'},
+  kalam:{n:'Handwriting · Kalam',fam:'Kalam',w:'700'},
+  khand:{n:'Condensed · Khand',fam:'Khand',w:'600'},
+  tiro:{n:'Classic Serif · Tiro/Garamond',fam:'Tiro Devanagari Sanskrit',famEn:'EB Garamond',w:'400'}
+};
+function setTextFont(c,size,key,lang){ const f=TEXTFONTS[key]||TEXTFONTS.mukta;
+  const fam=(lang==='en'&&f.famEn)?f.famEn:f.fam; c.font=`${f.w} ${Math.round(size)}px '${fam}'`; }
 
-/* font helpers (size only; family+weight baked) */
-const fDev =(c,s)=>c.font=`400 ${Math.round(s)}px 'Tiro Devanagari Sanskrit'`;
-const fEng =(c,s)=>c.font=`400 ${Math.round(s)}px 'EB Garamond'`;
-const fEngI=(c,s)=>c.font=`italic 400 ${Math.round(s)}px 'EB Garamond'`;
-const fLab =(c,s,w)=>c.font=`${w||700} ${Math.round(s)}px 'Mukta'`;
-const fHead=(c,s,w)=>c.font=`${w||800} ${Math.round(s)}px 'Mukta'`;
-const TEXTFONTS={ tiro:{n:'परम्परागत · Tiro',fam:'Tiro Devanagari Sanskrit',w:'400'}, mukta:{n:'आधुनिक · Mukta',fam:'Mukta',w:'600'}, baloo:{n:'बोल्ड गोलो · Baloo 2',fam:'Baloo 2',w:'600'}, rozha:{n:'सुन्दर · Rozha One',fam:'Rozha One',w:'400'}, kalam:{n:'हस्तलेखन · Kalam',fam:'Kalam',w:'700'}, khand:{n:'कन्डेन्स्ड · Khand',fam:'Khand',w:'600'} };
-function setTextFont(c,size,key){ const f=TEXTFONTS[key]||TEXTFONTS.tiro; c.font=`${f.w} ${Math.round(size)}px '${f.fam}'`; }
-const TEXTCOLORS={ ink:{n:'खैरो स्याही',c:'#241407'}, black:{n:'कालो',c:'#161212'}, crimson:{n:'रातो',c:'#9E2B25'}, navy:{n:'गाढा नीलो',c:'#1E2A63'}, green:{n:'गाढा हरियो',c:'#1B5E36'}, purple:{n:'बैजनी',c:'#5A3E8E'} };
+const TEXTCOLORS={ ink:{n:'Charcoal',c:'#231F1A'}, black:{n:'Black',c:'#15120F'}, crimson:{n:'Crimson',c:'#9E2B25'},
+  navy:{n:'Navy',c:'#1E2A63'}, green:{n:'Forest',c:'#1B5E36'}, bronze:{n:'Bronze',c:'#7A551E'} };
 
-/* Devanagari-safe wrapping (whole-word, never per-glyph) */
-function wrapLines(c, text, maxw){
-  text=(text||'').replace(/\s+/g,' ').trim(); if(!text) return [];
-  const words=text.split(' '); const out=[]; let line='';
-  for(const w of words){ const t=line?line+' '+w:w;
-    if(c.measureText(t).width>maxw && line){ out.push(line); line=w; } else line=t; }
-  if(line) out.push(line); return out;
-}
-/* the ONE safe way we draw text: measure each line, place by its own width. */
-function drawLinesCentered(c, lines, cx, yTop, size, lh, color, shadow){
-  c.textAlign='left'; c.textBaseline='alphabetic'; c.fillStyle=color;
-  lines.forEach((ln,i)=>{
-    const w=c.measureText(ln).width; const x=cx-w/2; const y=yTop+size*0.82+i*lh;
-    if(shadow){ c.save(); c.shadowColor='rgba(0,0,0,0.5)'; c.shadowBlur=14; c.shadowOffsetY=2;
-      c.fillText(ln,x,y); c.restore(); }
-    else c.fillText(ln,x,y);
-  });
-}
-function centerOne(c, text, cx, y, color){ // single line, plain
-  const w=c.measureText(text).width; c.textAlign='left'; c.fillStyle=color; c.fillText(text, cx-w/2, y);
-}
+const STR={
+  en:{ title:'The Walking Paradox', subtitle:'Bhanai · Quote Card Maker',
+    name:'Name (person/figure)', quote1:'Main quote', quote2:'Follow-up thought (optional)',
+    font:'Font', color:'Color', photo:'Photo', remove:'✕', lang:'Language', format:'Format',
+    png:'Download PNG', vid:'🎬 Video (MP4)', toolsHead:'AI Assist · content tools',
+    prompt:'📋 Copy AI Prompt', paste:'📥 Smart Paste', cap:'✍️ Generate Caption',
+    parse:'✨ Fill Fields from Reply', placeholder:"Paste the AI's reply here → tap 'Fill Fields' below…",
+    hint:"Tip: tap 'Copy AI Prompt' → paste into ChatGPT/Gemini → paste its reply here → tap 'Fill Fields'.",
+    note:'Cards save straight to Photos on iPhone. After making a video, tap "Save to Photos".',
+    saveTitle:'Preparing video…', prep:'Preparing…', vidErr:'Could not make video: ',
+    close:'Close', saveBtn:'📲 Save / Share', dl:'⬇️ Download / Save',
+    shareOK:'✅ Shared — choose "Save Image"/"Photos" if it wasn\'t saved.',
+    shareCancel:'Cancelled. Tap Share again, or long-press the image above.',
+    shareFailIOS:'⚠️ Open this in Safari and long-press the image above → "Save to Photos".',
+    shareFailAndroid:'⬇️ Download started — check Gallery/Downloads.',
+    imgReady:'Image ready', vidReady:'Video ready! ✅',
+    longPressIOS:'👇 Long-press the image → "Save to Photos" — or tap Share.',
+    tapDL:'⬇️ Tap the button below to save.',
+    fillFirst:'Paste the AI reply in the box first.', noMatch:'Format didn\'t match — check it matches the copied prompt.',
+    filled:'✅ Fields filled!', capCopied:'✅ Caption copied — paste into Instagram/Facebook.', promptCopied:'✅ AI Prompt copied — paste into ChatGPT/Gemini.',
+    sayLine:' says…', say2:'' },
+  ne:{ title:'The Walking Paradox', subtitle:'भनाइ · Quote Card Maker',
+    name:'नाम (व्यक्ति/पात्र)', quote1:'मुख्य भनाइ', quote2:'थप विचार (वैकल्पिक)',
+    font:'अक्षर शैली', color:'रङ', photo:'तस्बिर', remove:'✕', lang:'भाषा', format:'फरमेट',
+    png:'PNG डाउनलोड', vid:'🎬 भिडियो (MP4)', toolsHead:'AI सहायता · content tools',
+    prompt:'📋 AI Prompt कपी', paste:'📥 Smart Paste', cap:'✍️ Caption बनाउनुहोस्',
+    parse:'✨ माथिको जवाफबाट फिल्ड भर्नुहोस्', placeholder:"यहाँ AI को जवाफ टाँस्नुहोस् → तल 'फिल्ड भर्नुहोस्' थिच्नुहोस्…",
+    hint:"सुझाव: 'AI Prompt कपी' थिच्नुहोस् → ChatGPT/Gemini मा टाँस्नुहोस् → जवाफ यहाँ टाँसेर 'फिल्ड भर्नुहोस्' थिच्नुहोस्।",
+    note:'iPhone मा कार्ड सिधै Photos मा सेभ हुन्छ। भिडियो बनाएपछि "Save to Photos" थिच्नुहोस्।',
+    saveTitle:'भिडियो बन्दैछ…', prep:'तयारी हुँदैछ…', vidErr:'भिडियो बनाउन सकिएन: ',
+    close:'बन्द गर्नुहोस्', saveBtn:'📲 Save / Share', dl:'⬇️ डाउनलोड / सेभ',
+    shareOK:'✅ Share भयो — "Save Image" / "Photos" छान्नुहोस् यदि सेभ भएको छैन भने।',
+    shareCancel:'रद्द भयो। फेरि Share थिच्नुहोस् वा माथिको तस्बिर लामो थिच्नुहोस्।',
+    shareFailIOS:'⚠️ Safari मा खोल्नुहोस् र माथिको तस्बिर लामो थिच्नुहोस् → "Save to Photos"।',
+    shareFailAndroid:'⬇️ डाउनलोड सुरु भयो — Gallery/Downloads मा हेर्नुहोस्।',
+    imgReady:'तस्बिर तयार छ', vidReady:'भिडियो तयार छ! ✅',
+    longPressIOS:'👇 तस्बिर लामो थिच्नुहोस् → "Save to Photos" — वा Share थिच्नुहोस्।',
+    tapDL:'⬇️ तलको बटनबाट सेभ गर्नुहोस्।',
+    fillFirst:'पहिले AI को जवाफ बाकसमा टाँस्नुहोस्।', noMatch:'ढाँचा नमिल्यो — कपी गरेको prompt सँग जाँच्नुहोस्।',
+    filled:'✅ फिल्डहरू भरियो!', capCopied:'✅ Caption कपी भयो — Instagram/Facebook मा टाँस्नुहोस्।', promptCopied:'✅ AI Prompt कपी भयो — ChatGPT/Gemini मा टाँस्नुहोस्।',
+    sayLine:' भन्नुहन्छ...', say2:'' }
+};
 
-/* ---------- background ---------- */
-function mulberry(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-function godRays(c,W,H){ c.save(); c.translate(W/2,-H*0.05); c.globalCompositeOperation='lighter';
-  for(let i=-3;i<=3;i++){ const ang=i*0.13; c.save(); c.rotate(ang);
-    const g=c.createLinearGradient(0,0,0,H*0.9); g.addColorStop(0,'rgba(240,207,107,0.07)'); g.addColorStop(1,'rgba(240,207,107,0)');
-    c.fillStyle=g; c.beginPath(); c.moveTo(-6,0); c.lineTo(6,0); c.lineTo(80,H*0.9); c.lineTo(-80,H*0.9); c.closePath(); c.fill(); c.restore(); }
-  c.restore(); }
-function starfield(c,W,H,type){ const r=mulberry(1000+(type?type.length:0)); c.save();
-  const n=Math.round(W*H/14000);
-  for(let i=0;i<n;i++){ const x=r()*W, y=r()*H, rad=r()*1.8+0.4, a=0.10+r()*0.5;
-    c.beginPath(); c.fillStyle=r()>0.5?`rgba(255,246,224,${a})`:`rgba(212,175,55,${a})`; c.arc(x,y,rad,0,Math.PI*2); c.fill(); }
-  c.restore(); }
-function ringMotif(c,cx,cy,R,spokes){ c.save(); c.translate(cx,cy); c.strokeStyle='rgba(212,175,55,0.07)'; c.lineWidth=2;
-  c.beginPath(); c.arc(0,0,R,0,Math.PI*2); c.stroke(); c.beginPath(); c.arc(0,0,R*0.62,0,Math.PI*2); c.stroke();
-  if(spokes){ for(let i=0;i<spokes;i++){ c.beginPath(); c.rotate(Math.PI*2/spokes); c.moveTo(0,R*0.62); c.lineTo(0,R); c.stroke(); } } c.restore(); }
-function lotusMotif(c,cx,cy,R){ c.save(); c.translate(cx,cy); c.strokeStyle='rgba(212,175,55,0.07)'; c.lineWidth=2.4;
-  for(let i=0;i<12;i++){ c.rotate(Math.PI/6); c.beginPath(); c.moveTo(0,0); c.quadraticCurveTo(R*0.32,-R*0.7,0,-R); c.quadraticCurveTo(-R*0.32,-R*0.7,0,0); c.stroke(); } c.restore(); }
-function glyphMotif(c,cx,cy,glyph,size){ c.save(); fDev(c,size); c.textAlign='left'; const w=c.measureText(glyph).width;
-  c.fillStyle='rgba(240,207,107,0.06)'; c.fillText(glyph,cx-w/2,cy+size*0.34); c.restore(); }
-function yantraMotif(c,cx,cy,R){ c.save(); c.translate(cx,cy); c.strokeStyle='rgba(212,175,55,0.07)'; c.lineWidth=2;
-  const tri=(up)=>{ c.beginPath(); for(let i=0;i<3;i++){ const a=(up?-Math.PI/2:Math.PI/2)+i*2*Math.PI/3; const x=Math.cos(a)*R, y=Math.sin(a)*R; i?c.lineTo(x,y):c.moveTo(x,y); } c.closePath(); c.stroke(); };
-  tri(true); tri(false); c.beginPath(); c.arc(0,0,R*1.12,0,Math.PI*2); c.stroke(); c.restore(); }
-function diyaMotif(c,cx,cy,k){ c.save(); c.translate(cx,cy);
-  c.strokeStyle='rgba(212,175,55,0.10)'; c.lineWidth=4*k; c.fillStyle='rgba(212,175,55,0.05)';
-  c.beginPath(); c.ellipse(0,0,150*k,52*k,0,0,Math.PI); c.fill(); c.stroke();
-  c.beginPath(); c.moveTo(-150*k,0); c.lineTo(150*k,0); c.stroke();
-  c.beginPath(); c.moveTo(150*k,0); c.lineTo(205*k,-14*k); c.stroke();
-  c.fillStyle='rgba(240,207,107,0.12)';
-  c.beginPath(); c.moveTo(188*k,-12*k); c.quadraticCurveTo(168*k,-92*k,188*k,-150*k); c.quadraticCurveTo(214*k,-92*k,188*k,-12*k); c.fill();
-  c.restore(); }
-function motif(c,W,H,type){ const cx=W/2, cy=H*0.45, R=W*0.34;
-  if(type==='mantra') glyphMotif(c,cx,cy,'ॐ',W*0.62);
-  else if(type==='gita') ringMotif(c,cx,cy,R,16);
-  else if(type==='gyan'||type==='prashna'||type==='carousel') lotusMotif(c,cx,cy,R);
-  else if(type==='rashifal') ringMotif(c,cx,cy,R,12);
-  else if(type==='tathya') yantraMotif(c,cx,cy,R*0.8);
-  else if(type==='upaya') diyaMotif(c,W*0.5,H*0.72,W/1080);
-  else ringMotif(c,cx,cy,R,8); }
-function paintPaper(c,W,H){
-  const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FAF2DE'); g.addColorStop(1,'#E8D9B6'); c.fillStyle=g; c.fillRect(0,0,W,H);
-  const r=mulberry(77); c.save(); const n=Math.round(W*H/9000); for(let i=0;i<n;i++){ const x=r()*W,y=r()*H; c.fillStyle='rgba(120,90,40,'+(0.02+r()*0.03).toFixed(3)+')'; c.fillRect(x,y,2,2);} c.restore();
-  c.strokeStyle='rgba(110,140,165,0.22)'; c.lineWidth=2; for(let y=H*0.135; y<H*0.92; y+=72){ c.beginPath(); c.moveTo(W*0.06,y); c.lineTo(W*0.94,y); c.stroke(); }
-  c.strokeStyle='rgba(200,90,80,0.42)'; c.lineWidth=3; c.beginPath(); c.moveTo(W*0.12,H*0.105); c.lineTo(W*0.12,H*0.93); c.stroke();
-  c.save(); const ringY=H*0.052; for(let i=0;i<13;i++){ const x=W*0.10+i*(W*0.80/12);
-    c.strokeStyle='rgba(90,80,70,0.45)'; c.lineWidth=9; c.beginPath(); c.arc(x,ringY,17,Math.PI*0.08,Math.PI*0.92,false); c.stroke();
-    c.strokeStyle='rgba(190,168,120,0.75)'; c.lineWidth=5; c.beginPath(); c.arc(x,ringY-3,15,Math.PI*1.05,Math.PI*1.95,false); c.stroke(); }
-  c.restore();
-  const v=c.createRadialGradient(W/2,H/2,W*0.32,W/2,H/2,W*0.88); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(80,50,10,0.12)'); c.fillStyle=v; c.fillRect(0,0,W,H);
-}
-function paintLokta(c,W,H){
-  const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,'#F2E6C6'); g.addColorStop(1,'#DCC79A'); c.fillStyle=g; c.fillRect(0,0,W,H);
-  const r=mulberry(133); c.save(); const n=Math.round(W*H/2600);
-  for(let i=0;i<n;i++){ const x=r()*W,y=r()*H,len=2+r()*11,ang=r()*Math.PI; c.strokeStyle='rgba(110,80,40,'+(0.025+r()*0.05).toFixed(3)+')'; c.lineWidth=1; c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(ang)*len,y+Math.sin(ang)*len); c.stroke(); } c.restore();
-  const r2=mulberry(909); for(let i=0;i<7;i++){ const x=r2()*W,y=r2()*H,rad=120+r2()*260; const st=c.createRadialGradient(x,y,0,x,y,rad); st.addColorStop(0,'rgba(120,85,40,0.06)'); st.addColorStop(1,'rgba(120,85,40,0)'); c.fillStyle=st; c.fillRect(0,0,W,H); }
-  c.strokeStyle='rgba(120,80,35,0.5)'; c.lineWidth=2.6; c.strokeRect(W*0.05,H*0.045,W*0.90,H*0.91);
-  c.strokeStyle='rgba(120,80,35,0.26)'; c.lineWidth=1.4; c.strokeRect(W*0.05+13,H*0.045+13,W*0.90-26,H*0.91-26);
-  const v=c.createRadialGradient(W/2,H/2,W*0.30,W/2,H/2,W*0.85); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(70,45,10,0.18)'); c.fillStyle=v; c.fillRect(0,0,W,H);
-}
+/* ============================ STATE ============================ */
+const d={ lang:'en', format:'916', showSafeGuide:true, name:'Krishna, Bhagavad Gita',
+  statement:'Whatever happened, happened for the good. Whatever is happening, is happening for the good. Whatever will happen, will also happen for the good.',
+  statement2:'', font:'mukta', color:'black', photoImg:null };
+
+const cv=document.getElementById('card'); const ctx=cv.getContext('2d');
+const vcv=document.createElement('canvas'); vcv.width=W; vcv.height=H9; const vctx=vcv.getContext('2d');
+let bgCache={};
+
 function paintFlat(c,W,H){
-  const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FBFAF7'); g.addColorStop(1,'#F1EEE6'); c.fillStyle=g; c.fillRect(0,0,W,H);
-  const v=c.createRadialGradient(W/2,H*0.42,W*0.25,W/2,H*0.5,W*0.78); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(60,55,45,0.05)'); c.fillStyle=v; c.fillRect(0,0,W,H);
-}
-function paintBase(c,W,H,type){ if(type==='jeevan'){ paintPaper(c,W,H); return; } if(type==='prerana'){ paintLokta(c,W,H); return; } if(type==='bhanai'){ paintFlat(c,W,H); return; } const krishna=(type==='gita');
-  const g=c.createLinearGradient(0,0,0,H);
-  if(krishna){ g.addColorStop(0,C.krishna0); g.addColorStop(.55,'#16286A'); g.addColorStop(1,C.krishna1); }
-  else { g.addColorStop(0,'#070B22'); g.addColorStop(.5,'#121739'); g.addColorStop(1,'#1C2250'); }
-  c.fillStyle=g; c.fillRect(0,0,W,H);
-  godRays(c,W,H); starfield(c,W,H,type); motif(c,W,H,type);
-  const top=c.createLinearGradient(0,0,0,H*0.24); top.addColorStop(0,'rgba(0,0,0,0.30)'); top.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=top; c.fillRect(0,0,W,H*0.24);
-  const bot=c.createLinearGradient(0,H*0.74,0,H); bot.addColorStop(0,'rgba(0,0,0,0)'); bot.addColorStop(1,'rgba(0,0,0,0.42)');
-  c.fillStyle=bot; c.fillRect(0,H*0.74,W,H*0.26);
-  ornateBorder(c,W,H);
-}
-function ornateBorder(c,W,H){
-  const m=44; c.save();
-  c.strokeStyle='rgba(212,175,55,0.50)'; c.lineWidth=2.6; c.strokeRect(m,m,W-2*m,H-2*m);
-  c.strokeStyle='rgba(212,175,55,0.26)'; c.lineWidth=1.4; c.strokeRect(m+11,m+11,W-2*m-22,H-2*m-22);
-  [[m,m],[W-m,m],[m,H-m],[W-m,H-m]].forEach(p=>{ c.save(); c.translate(p[0],p[1]); c.rotate(Math.PI/4); c.fillStyle=C.gold; c.fillRect(-9,-9,18,18); c.strokeStyle='rgba(255,246,224,0.5)'; c.lineWidth=1; c.strokeRect(-9,-9,18,18); c.restore(); });
-  c.restore();
-}
-function chakra(c,cx,cy,R,glow){
-  c.save(); c.translate(cx,cy);
-  if(glow){ c.shadowColor='rgba(240,207,107,0.6)'; c.shadowBlur=28; }
-  c.strokeStyle=C.goldHi; c.lineWidth=3.2;
-  c.beginPath(); c.arc(0,0,R,0,Math.PI*2); c.stroke();
-  c.shadowBlur=0;
-  c.beginPath(); c.arc(0,0,R*0.30,0,Math.PI*2); c.stroke();
-  c.strokeStyle=C.gold; c.lineWidth=2.2;
-  for(let i=0;i<8;i++){ c.beginPath(); c.rotate(Math.PI/4); c.moveTo(0,R*0.30); c.lineTo(0,R); c.stroke(); }
-  c.restore();
-}
-function diamond(c,cx,cy,sz){ c.save(); c.translate(cx,cy); c.rotate(Math.PI/4); c.fillStyle=C.gold; c.fillRect(-sz/2,-sz/2,sz,sz); c.restore(); }
-function footer(c,W,H,paper){ fLab(c,27); centerOne(c,'विधि चक्र    ·    @vidhichakra', W/2, H-128, paper?'rgba(120,80,25,0.6)':'rgba(240,207,107,0.62)'); }
+  const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,'#1A1C22'); g.addColorStop(1,'#101115'); c.fillStyle=g; c.fillRect(0,0,W,H);
+  const v=c.createRadialGradient(W/2,H*0.42,W*0.25,W/2,H*0.5,W*0.82); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,0.35)'); c.fillStyle=v; c.fillRect(0,0,W,H);
 
-/* header: chakra crown + gold label flanked by rules (no letter-spacing) */
-function headBlocks(c,label,s,R){
-  R=(R||50)*s;
-  return [
-    {gap:0,h:R*2,draw:(cx,y)=>chakra(c,cx,y+R,R,true)},
-    {gap:42*s,h:40*s,draw:(cx,y)=>{
-      fLab(c,36*s); const w=c.measureText(label).width;
-      c.fillStyle=C.gold; c.textAlign='left'; c.fillText(label, cx-w/2, y+32*s);
-      c.strokeStyle='rgba(212,175,55,.55)'; c.lineWidth=1.6*s; const g=26*s, ln=58*s, yy=y+18*s;
-      c.beginPath(); c.moveTo(cx-w/2-g-ln,yy); c.lineTo(cx-w/2-g,yy); c.stroke();
-      c.beginPath(); c.moveTo(cx+w/2+g,yy); c.lineTo(cx+w/2+g+ln,yy); c.stroke();
-    }}
-  ];
-}
-/* hero (focal) — bright near-white, big, soft shadow, optional gold underline accent */
-function heroBlock(c,text,s,size,gap,maxwFrac,color,underline){
-  const maxw=W*(maxwFrac||0.84); fHead(c,size*s); const lines=wrapLines(c,text,maxw); const font=c.font; const lh=size*s*1.16;
-  const uh=underline?40*s:0;
-  return {gap:gap||0,h:lines.length*lh+uh,draw:(cx,y)=>{ c.font=font; drawLinesCentered(c,lines,cx,y,size*s,lh,color||C.hero,true);
-    if(underline){ const uy=y+lines.length*lh+18*s; c.save(); c.strokeStyle='rgba(212,175,55,0.62)'; c.lineWidth=3*s; const uw=170*s;
-      c.beginPath(); c.moveTo(cx-uw/2,uy); c.lineTo(cx-24*s,uy); c.stroke(); c.beginPath(); c.moveTo(cx+24*s,uy); c.lineTo(cx+uw/2,uy); c.stroke();
-      diamond(c,cx,uy,12*s); c.restore(); } }};
-}
-/* supporting body text */
-function bodyBlock(c,text,s,size,gap,color,maxwFrac){
-  const maxw=W*(maxwFrac||0.82); fDev(c,size*s); const lines=wrapLines(c,text,maxw); const font=c.font; const lh=size*s*1.34;
-  return {gap:gap||0,h:lines.length*lh,draw:(cx,y)=>{ c.font=font; drawLinesCentered(c,lines,cx,y,size*s,lh,color||C.inkSoft,false); }};
-}
-/* multi-line verbatim (mantra/shloka, keep \n) bright */
-function verseBlock(c,text,s,size,gap,color){
-  const ls=(text||'').split('\n').map(x=>x.trim()).filter(Boolean); fDev(c,size*s); const font=c.font; const lh=size*s*1.28;
-  return {gap:gap||0,h:ls.length*lh,draw:(cx,y)=>{ c.font=font; drawLinesCentered(c,ls,cx,y,size*s,lh,color||'#FFF6E0',true); }};
-}
-function ruleBlock(s,gap){ return {gap:gap||0,h:14*s,draw:(cx,y)=>diamond(ctxRef,cx,y+7*s,14*s)}; }
-let ctxRef=ctx; // diamond uses active ctx; set before render
+  const pad=W*0.045, cx0=pad, cy0=pad, cw=W-pad*2, ch=H-pad*2, r=28;
+  const brand=c.createLinearGradient(cx0,cy0,cx0+cw,cy0+ch);
+  brand.addColorStop(0,'#2A4FAD'); brand.addColorStop(0.5,'#6B3F7C'); brand.addColorStop(1,'#B23A3A');
 
-/* numbered list block (points/steps) */
-// Tolerant parser for heading/numbered-points/source content — handles बुँदा: labels,
-// numbered lists (१. / 1. / (1) / 1)), or even plain unlabeled lines, since AI replies vary.
-function parseHeadingPointsSource(t){
-  const d={points:[]};
-  const HEAD_RE=/^(?:शीर्षक|title|heading)\s*[:：]\s*(.*)$/i;
-  const SRC_RE=/^(?:स्रोत|source)\s*[:：]\s*(.*)$/i;
-  const PT_RE=/^(?:बुँदा|बुदा|point|step|चरण)\s*[:：]\s*(.*)$/i;
-  const NUM_RE=/^[\(\[]?\s*(?:[०-९]+|[0-9]+)\s*[.\)।:]\s*(.*)$/;
-  String(t||'').split('\n').forEach(raw=>{
-    const l=raw.trim(); if(!l) return; let m;
-    if(m=l.match(HEAD_RE)){ d.heading=m[1].trim(); return; }
-    if(m=l.match(SRC_RE)){ d.source=m[1].trim(); return; }
-    if(m=l.match(PT_RE)){ if(m[1].trim()) d.points.push(m[1].trim()); return; }
-    if(m=l.match(NUM_RE)){ if(m[1].trim()) d.points.push(m[1].trim()); return; }
-    d.points.push(l); // fallback: any other non-empty line is treated as a point too
-  });
-  return d;
+  c.save(); c.shadowColor='rgba(0,0,0,.55)'; c.shadowBlur=46; c.shadowOffsetY=16; roundRect(c,cx0,cy0,cw,ch,r); c.fillStyle='#000'; c.fill(); c.restore();
+
+  c.save(); try{ c.filter='blur(34px)'; }catch(e){}
+  roundRect(c,cx0-8,cy0-8,cw+16,ch+16,r+5); c.fillStyle=brand; c.globalAlpha=0.55; c.fill(); c.globalAlpha=1; try{ c.filter='none'; }catch(e){}
+  c.restore();
+
+  // base card surface — warm cream, not pure white
+  const cardG=c.createLinearGradient(0,cy0,0,cy0+ch); cardG.addColorStop(0,'#FBF8F2'); cardG.addColorStop(1,'#EFE9DC');
+  roundRect(c,cx0,cy0,cw,ch,r); c.fillStyle=cardG; c.fill();
+
+  // duotone wash — faint blue→red tint across the surface so it's not flat white
+  c.save(); roundRect(c,cx0,cy0,cw,ch,r); c.clip();
+  const wash=c.createLinearGradient(cx0,cy0,cx0+cw,cy0+ch);
+  wash.addColorStop(0,'rgba(42,79,173,0.10)'); wash.addColorStop(0.5,'rgba(107,63,124,0.05)'); wash.addColorStop(1,'rgba(178,58,58,0.10)');
+  c.fillStyle=wash; c.fillRect(cx0,cy0,cw,ch);
+
+  // giant faint Om watermark, ink-bounds centered (handles marks above baseline like ॐ)
+  const gfont=`400 ${Math.round(cw*0.62)}px 'Tiro Devanagari Sanskrit'`;
+  centerGlyph(c, 'ॐ', cx0+cw/2, cy0+ch*0.46, gfont, 'rgba(60,50,70,0.055)');
+
+  // fine grain texture for a paper-like, less plastic surface
+  const rnd=mulberry(911); const ng=Math.round(cw*ch/2600);
+  for(let i=0;i<ng;i++){ const x=cx0+rnd()*cw, y=cy0+rnd()*ch; c.fillStyle='rgba(90,75,55,'+(0.02+rnd()*0.035).toFixed(3)+')'; c.fillRect(x,y,1.6,1.6); }
+  c.restore();
+
+  roundRect(c,cx0,cy0,cw,ch,r); c.lineWidth=6; c.strokeStyle=brand; c.stroke();
+
+  const cl=W*0.042, inset=W*0.022; c.lineWidth=5; c.lineCap='round'; c.strokeStyle=brand;
+  const corner=(x,y,dx,dy)=>{ c.beginPath(); c.moveTo(x,y+dy*cl); c.lineTo(x,y); c.lineTo(x+dx*cl,y); c.stroke(); };
+  corner(cx0+inset,cy0+inset,1,1); corner(cx0+cw-inset,cy0+inset,-1,1);
+  corner(cx0+inset,cy0+ch-inset,1,-1); corner(cx0+cw-inset,cy0+ch-inset,-1,-1);
 }
-function parseProblemStepsNote(t){
-  const d={steps:[]};
-  const PROB_RE=/^(?:समस्या|problem)\s*[:：]\s*(.*)$/i;
-  const NOTE_RE=/^(?:नोट|note)\s*[:：]\s*(.*)$/i;
-  const STEP_RE=/^(?:उपाय|step|चरण)\s*[:：]\s*(.*)$/i;
-  const NUM_RE2=/^[\(\[]?\s*(?:[०-९]+|[0-9]+)\s*[.\)।:]\s*(.*)$/;
-  String(t||'').split('\n').forEach(raw=>{
-    const l=raw.trim(); if(!l) return; let m;
-    if(m=l.match(PROB_RE)){ d.problem=m[1].trim(); return; }
-    if(m=l.match(NOTE_RE)){ d.note=m[1].trim(); return; }
-    if(m=l.match(STEP_RE)){ if(m[1].trim()) d.steps.push(m[1].trim()); return; }
-    if(m=l.match(NUM_RE2)){ if(m[1].trim()) d.steps.push(m[1].trim()); return; }
-    d.steps.push(l);
-  });
-  return d;
-}
-function listBlocks(c,items,s,size,gapBefore,chipColor){
-  const colW=W*0.74, colL=(W-colW)/2; const out=[]; const lh=size*s*1.3;
-  const accent=chipColor||C.goldHi;
-  const HEADER_BODY_MIN=65; // only pull out a highlighted sub-header when the point is long enough to actually need one
-  (items||[]).slice(0,5).forEach((p,i)=>{
-    const m=String(p||'').match(/^([^:：]{2,40})[:：]\s*(.+)$/s);
-    const useHeader=m && m[2].trim().length>=HEADER_BODY_MIN;
-    if(useHeader){
-      const label=m[1].trim(), body=m[2].trim();
-      fHead(c,size*0.84*s,800); const hf=c.font; const hw=c.measureText(label).width;
-      const chipPadX=18*s, chipH=size*s*0.92;
-      fDev(c,size*s); const lines=wrapLines(c,body,colW-72*s); const bfont=c.font;
-      const headRowH=chipH+18*s;
-      out.push({gap:i===0?gapBefore:34*s,h:headRowH+lines.length*lh,draw:(cx,y)=>{
-        c.textAlign='left';
-        fHead(c,size*0.9*s,800); c.fillStyle=accent; c.fillText(DEV[i]||(i+1), colL-58*s, y+chipH*0.74);
-        c.font=hf; roundRect(c,colL,y,hw+chipPadX*2,chipH,chipH*0.34); c.fillStyle=accent; c.fill();
-        c.fillStyle=C.base0; c.fillText(label, colL+chipPadX, y+chipH*0.7);
-        c.font=bfont; c.fillStyle=C.ink;
-        lines.forEach((ln,j)=>c.fillText(ln, colL, y+headRowH+size*s*0.82+j*lh));
-      }});
-    } else {
-      fDev(c,size*s); const lines=wrapLines(c,p,colW-72*s); const font=c.font;
-      out.push({gap:i===0?gapBefore:30*s,h:lines.length*lh,draw:(cx,y)=>{
-        c.font=font; c.textAlign='left';
-        c.fillStyle=accent; c.fillText(DEV[i]||(i+1), colL-58*s, y+size*s*0.82);
-        c.fillStyle=C.ink; lines.forEach((ln,j)=>c.fillText(ln, colL, y+size*s*0.82+j*lh));
-      }});
+function mulberry(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function centerGlyph(c,text,cx,cy,font,fillStyle){
+  c.font=font; c.textAlign='left'; c.textBaseline='alphabetic'; c.fillStyle=fillStyle;
+  try{ const m=c.measureText(text);
+    if(typeof m.actualBoundingBoxLeft==='number' && typeof m.actualBoundingBoxAscent==='number'){
+      const x0=cx-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2;
+      const y0=cy+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+      c.fillText(text,x0,y0); return;
     }
-  });
-  return out;
+  }catch(e){}
+  // fallback for browsers without actualBoundingBox support
+  c.textAlign='center'; c.textBaseline='middle'; c.fillText(text,cx,cy); c.textAlign='left'; c.textBaseline='alphabetic';
+}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function getBg(H){ const key=String(H); if(bgCache[key]) return bgCache[key]; const oc=document.createElement('canvas'); oc.width=W; oc.height=H; paintFlat(oc.getContext('2d'),W,H); bgCache[key]=oc; return bgCache[key]; }
+
+function fHead(c,s,w){ c.font=`${w||800} ${Math.round(s)}px 'Mukta'`; }
+function fDev(c,s){ c.font=`400 ${Math.round(s)}px 'Tiro Devanagari Sanskrit'`; }
+function wrapLines(c,text,maxW){ if(!text)return[]; const words=String(text).split(/\s+/).filter(Boolean); const lines=[]; let cur='';
+  for(const w of words){ const test=cur?cur+' '+w:w; if(c.measureText(test).width>maxW && cur){ lines.push(cur); cur=w; } else cur=test; }
+  if(cur) lines.push(cur); return lines; }
+
+/* ============================ SAFE ZONE (TikTok/Reels/Stories UI overlay) ============================ */
+function safeZone(W,H){
+  if(H===H1){ const top=H*0.07,bottom=H*0.09,left=W*0.07,right=W*0.07; return {top,bottom,left,right,cx:left+(W-left-right)/2,cw:W-left-right}; }
+  // 9:16 — right column (like/comment/bookmark icons) + bottom block (username/caption/hashtags/sound) get covered by platform UI
+  const top=H*0.085, bottom=H*0.205, left=W*0.065, right=W*0.155;
+  return {top,bottom,left,right,cx:left+(W-left-right)/2,cw:W-left-right};
 }
 
-/* ---------- fit + render ---------- */
+function footer(c,W,H){ const sz=safeZone(W,H); fHead(c,26,600); c.textAlign='left'; const t='Sanatan Dharma Tok'; const w=c.measureText(t).width;
+  c.fillStyle='rgba(35,30,25,0.42)'; c.fillText(t,sz.cx-w/2,H-sz.bottom+sz.bottom*0.32); }
+
+/* ============================ LAYOUT ============================ */
 function fitAndRender(c,W,H,topF,botF,buildFn,opt){
-  ctxRef=c; opt=opt||{}; const reveal=opt.reveal==null?1:opt.reveal; const dy=opt.dy||0;
+  opt=opt||{}; const reveal=opt.reveal==null?1:opt.reveal; const dy=opt.dy||0; const CX=(opt.cx!=null)?opt.cx:W/2;
   const top=H*topF, bot=H*(1-botF), avail=bot-top;
   let s=1, b=buildFn(s);
-  if(b.total>avail){ s=Math.max(0.56, avail/b.total); b=buildFn(s);
-    if(b.total>avail){ s=Math.max(0.5, s*avail/b.total); b=buildFn(s); } }
-  let y=opt.top ? top : top + Math.max(0,(avail-b.total))/2;
+  if(b.total>avail){ s=Math.max(0.55,avail/b.total); b=buildFn(s); if(b.total>avail){ s=Math.max(0.48,s*avail/b.total); b=buildFn(s); } }
+  let y=top+Math.max(0,(avail-b.total))/2;
   c.save(); c.globalAlpha=clamp(reveal,0,1); c.translate(0,dy);
-  for(const bl of b.blocks){ y+=bl.gap||0; bl.draw(W/2,y,s); y+=bl.h; }
+  for(const bl of b.blocks){ y+=bl.gap||0; bl.draw(CX,y,s); y+=bl.h; }
   c.restore();
 }
 function assemble(parts){ const blocks=[].concat.apply([],parts); let total=0; blocks.forEach(b=>total+=(b.gap||0)+b.h); return {blocks,total}; }
 
-/* ============================ CARD TYPES ============================ */
-const CARDS={};
+function build(c,d,s,W,H){ const parts=[]; const R=H===H1?130*s:168*s; const sz=safeZone(W,H);
+  parts.push([{gap:0,h:R*2+10*s,draw:(cx,y)=>{ const ccy=y+R;
+    c.save(); c.beginPath(); c.arc(cx,ccy,R,0,Math.PI*2); c.closePath();
+    if(d.photoImg){ c.clip(); const img=d.photoImg; const ir=img.width/img.height; let dw,dh;
+      if(ir>1){ dh=R*2; dw=dh*ir; } else { dw=R*2; dh=dw/ir; }
+      c.drawImage(img,cx-dw/2,ccy-dh/2,dw,dh); }
+    else { const g=c.createLinearGradient(cx-R,ccy-R,cx+R,ccy+R); g.addColorStop(0,'#E3DCC9'); g.addColorStop(1,'#C7B98C'); c.fillStyle=g; c.fill();
+      c.clip(); fHead(c,R*0.8,700); c.fillStyle='rgba(70,60,30,0.5)'; c.textAlign='left'; const t='?'; const w=c.measureText(t).width; c.fillText(t,cx-w/2,ccy+R*0.28); }
+    c.restore();
+    c.strokeStyle='rgba(120,90,40,0.45)'; c.lineWidth=4*s; c.beginPath(); c.arc(cx,ccy,R+2*s,0,Math.PI*2); c.stroke(); }}]);
+  fHead(c,(H===H1?42:50)*s,800); const sf=c.font;
+  parts.push([{gap:26*s,h:62*s,draw:(cx,y)=>{ c.font=sf; c.textAlign='left'; const t=(d.name||'')+STR[d.lang].sayLine+' 🗣️'; const w=c.measureText(t).width; c.fillStyle='#9E2B25'; c.fillText(t,cx-w/2,y+44*s); }}]);
+  setTextFont(c,(H===H1?46:58)*s,d.font||'mukta',d.lang); const st1=wrapLines(c,d.statement||'',sz.cw*(H===H1?0.92:0.94)); const f1=c.font; const lh1=(H===H1?46:58)*s*1.42;
+  parts.push([{gap:48*s,h:st1.length*lh1,draw:(cx,y)=>{ c.font=f1; c.textAlign='left'; c.fillStyle=(TEXTCOLORS[d.color]||TEXTCOLORS.black).c;
+    st1.forEach((l,j)=>{ const w=c.measureText(l).width; c.fillText(l,cx-w/2,y+(H===H1?46:58)*s*0.82+j*lh1); }); }}]);
+  if(d.statement2){ setTextFont(c,(H===H1?36:44)*s,d.font||'mukta',d.lang); const st2=wrapLines(c,d.statement2,sz.cw*0.88); const f2=c.font; const lh2=(H===H1?36:44)*s*1.4;
+    parts.push([{gap:42*s,h:st2.length*lh2,draw:(cx,y)=>{ c.font=f2; c.textAlign='left'; c.fillStyle='rgba(40,35,25,0.78)';
+      st2.forEach((l,j)=>{ const w=c.measureText(l).width; c.fillText(l,cx-w/2,y+(H===H1?36:44)*s*0.82+j*lh2); }); }}]); }
+  parts.push([{gap:(H===H1?44:62)*s,h:(H===H1?80:108)*s,draw:(cx,y)=>{ fDev(c,(H===H1?78:102)*s); c.textAlign='left'; const t='🙏'; const w=c.measureText(t).width; c.fillText(t,cx-w/2,y+(H===H1?70:92)*s); }}]);
+  return assemble(parts); }
 
-CARDS.gyan={ id:'gyan', label:'ज्ञान', animatable:true,
-  sample:()=>({heading:"नमस्कार त सधैँ गर्नुहुन्छ, तर के यसको यो 'चमत्कारी' रहस्य थाहा छ?",points:['एक्युप्रेसर र एकाग्रता: दुवै हात जोड्दा औंलाका टुप्पाहरूमा दबाब पर्छ, जसले सिधै आँखा, कान र मस्तिष्कका एक्युप्रेसर विन्दुहरूलाई सक्रिय बनाई एकाग्रता र स्मरणशक्ति बढाउँछ।','बायो-इलेक्ट्रिक उर्जा: हाम्रा हातहरू उर्जाका संवाहक हुन्; नमस्कार गर्दा दुवै हत्केला आपसमा जोडिँदा शरीरमा बायो-इलेक्ट्रिक उर्जाको एउटा पूर्ण चक्र बनेर सकारात्मक उर्जा प्रवाह हुन्छ।','तुलसीले घरको वायु शुद्ध गरी सकारात्मक ऊर्जा ल्याउँछ।','साँझमा तुलसीनेर दीप बाल्नु शुभ मानिन्छ।'],source:'योग शास्त्र / शास्त्र प्रकाश',highlightColor:'gold'}),
-  build(c,d,s){ return assemble([ headBlocks(c,'ज्ञान',s),
-    [heroBlock(c,d.heading,s,82,44,0.84,C.hero,true)],
-    [ruleBlock(s,34*s)], listBlocks(c,d.points,s,42,30*s,(CHIPCOLORS[d.highlightColor]||CHIPCOLORS.gold).c),
-    d.source?[bodyBlock(c,d.source,s,30,44*s,C.muted,0.8)]:[] ]); },
-  prompt:()=>`तपाईं नेपाली ज्योतिषी हुनुहुन्छ। फेसबुकका लागि "ज्ञान" कार्ड बनाउनुहोस्, नेपालीमा यो ढाँचामा:\nशीर्षक: <छोटो आकर्षक शीर्षक>\nबुँदा: <बुँदा १>\nबुँदा: <बुँदा २>\nबुँदा: <बुँदा ३>\nबुँदा: <बुँदा ४>\nस्रोत: <ग्रन्थ/स्रोत>\nयदि कुनै बुँदा लामो/व्याख्यात्मक (२+ वाक्य) हुन्छ भने त्यसलाई "छोटो उप-शीर्षक: व्याख्या" ढाँचामा लेख्नुहोस् (जस्तै "बायो-इलेक्ट्रिक उर्जा: हाम्रा हातहरू उर्जाका संवाहक हुन्...")। छोटो बुँदा (१ वाक्य) लाई सामान्य वाक्यमा नै राख्नुहोस्, जबरजस्ती उप-शीर्षक नथप्नुहोस्।`,
-  parse(t){ return parseHeadingPointsSource(t); },
-  caption:d=>`${d.heading||'आजको ज्ञान'} 🙏\n\n${(d.points||[]).map((p,i)=>(DEV[i]||i+1)+'. '+p).join('\n')}\n\n${d.source||''}\n\nयस्ता आध्यात्मिक ज्ञान दैनिक पाउन Follow गर्नुहोस् 🪔 कुन बुँदा मन पर्‍यो? Comment गर्नुहोस्, Save गर्न नबिर्सनुहोस्।\n\n#सनातनधर्म #ज्योतिष #VidhiChakra #SanatanDharma #Nepal #VedicWisdom` };
+function curH(){ return d.format==='11'?H1:H9; }
+function renderTo(c,W,H){ c.clearRect(0,0,W,H); c.drawImage(getBg(H),0,0);
+  const sz=safeZone(W,H);
+  fitAndRender(c,W,H,sz.top/H,sz.bottom/H,(s)=>build(c,d,s,W,H),{reveal:1,dy:0,cx:sz.cx}); footer(c,W,H); }
+function drawSafeGuide(c,W,H){ const sz=safeZone(W,H); c.save();
+  c.fillStyle='rgba(255,70,70,0.16)';
+  c.fillRect(W-sz.right,0,sz.right,H); c.fillRect(0,H-sz.bottom,W,sz.bottom); c.fillRect(0,0,W,sz.top); c.fillRect(0,0,sz.left,H);
+  c.strokeStyle='rgba(110,255,230,0.9)'; c.lineWidth=3; c.setLineDash([14,10]);
+  c.strokeRect(sz.left,sz.top,W-sz.left-sz.right,H-sz.top-sz.bottom); c.setLineDash([]); c.restore(); }
+function renderPreview(forExport){ const H=curH(); cv.height=H; renderTo(ctx,W,H); if(!forExport && d.showSafeGuide) drawSafeGuide(ctx,W,H); }
 
-CARDS.upaya={ id:'upaya', label:'उपाय', animatable:true,
-  sample:()=>({problem:'घरमा अशान्ति र आर्थिक बाधा?',steps:['प्रत्येक शुक्रबार बिहान घरको मूल ढोका सफा गर्नुहोस्।','लक्ष्मीको अगाडि घिउको दीप बाल्नुहोस्।','"ॐ श्रीं ह्रीं श्रीं" मन्त्र १०८ पटक जप गर्नुहोस्।'],note:'श्रद्धा र नियमितताले मात्र उपाय फलदायी हुन्छ।',highlightColor:'gold'}),
-  build(c,d,s){ return assemble([ headBlocks(c,'उपाय',s),
-    [heroBlock(c,d.problem,s,70,42,0.84,C.hero,true)], [ruleBlock(s,32*s)], listBlocks(c,d.steps,s,40,30*s,(CHIPCOLORS[d.highlightColor]||CHIPCOLORS.gold).c),
-    d.note?[bodyBlock(c,d.note,s,32,42*s,C.muted,0.8)]:[] ]); },
-  prompt:()=>`नेपाली ज्योतिषी भएर "उपाय" कार्ड बनाउनुहोस्, नेपालीमा:\nसमस्या: <समस्या>\nउपाय: <चरण १>\nउपाय: <चरण २>\nउपाय: <चरण ३>\nनोट: <सावधानी/सुझाव>\nयदि कुनै चरण लामो/व्याख्यात्मक हुन्छ भने "छोटो उप-शीर्षक: व्याख्या" ढाँचामा लेख्नुहोस्। छोटो चरणलाई सामान्य वाक्यमा नै राख्नुहोस्।`,
-  parse(t){ return parseProblemStepsNote(t); },
-  caption:d=>`${d.problem||'जीवनको बाधा हटाउने उपाय'} 🪔\n\n${(d.steps||[]).map((p,i)=>(DEV[i]||i+1)+'. '+p).join('\n')}\n\n${d.note||''}\n\nयो उपाय प्रियजनलाई Share गर्नुहोस्, पेज Follow गर्नुहोस्। कस्तो लाग्यो? Comment 🙏\n\n#वैदिकउपाय #ज्योतिष #VidhiChakra #SanatanDharma #Nepal #VedicRemedy` };
-
-CARDS.prashna={ id:'prashna', label:'प्रश्न', animatable:true,
-  sample:()=>({question:'मृत्युपछि आत्माको के हुन्छ?',answer:'गीता अनुसार आत्मा अमर छ। जसरी मानिसले पुराना वस्त्र फालेर नयाँ धारण गर्छ, त्यसरी नै आत्माले पुरानो शरीर त्यागेर नयाँ धारण गर्छ। आत्मालाई न आगोले जलाउन सक्छ, न पानीले भिजाउन।'}),
-  build(c,d,s){ return assemble([ headBlocks(c,'प्रश्न',s),
-    [heroBlock(c,d.question,s,74,40,0.84,C.hero,true)], [ruleBlock(s,36*s)], [bodyBlock(c,d.answer,s,44,34*s,C.ink)] ]); },
-  prompt:()=>`नेपाली ज्योतिषी भएर "प्रश्न-उत्तर" कार्ड बनाउनुहोस्, नेपालीमा:\nप्रश्न: <आध्यात्मिक/ज्योतिषीय प्रश्न>\nउत्तर: <२-४ वाक्यको स्पष्ट उत्तर>`,
-  parse(t){const d={};t.split('\n').forEach(l=>{const[k,...r]=l.split(':');const v=r.join(':').trim();if(!v)return;if(/प्रश्न|question/i.test(k))d.question=v;else if(/उत्तर|answer/i.test(k))d.answer=v;});return d;},
-  caption:d=>`${d.question||'आजको प्रश्न'} 🤔\n\n${d.answer||''}\n\nतपाईंको विचार के छ? Comment 👇 यस्ता उत्तरका लागि Follow र Save गर्नुहोस्।\n\n#सनातनधर्म #गीता #VidhiChakra #Nepal #SanatanDharma` };
-
-CARDS.mantra={ id:'mantra', label:'मन्त्र', animatable:true,
-  sample:()=>({mantra:'ॐ त्र्यम्बकं यजामहे\nसुगन्धिं पुष्टिवर्धनम्।\nउर्वारुकमिव बन्धनान्\nमृत्योर्मुक्षीय मामृतात्॥',meaning:'हे त्रिनेत्रधारी शिव, हामी तपाईंको पूजा गर्छौं। जसरी पाकेको काँक्रो बोटबाट सजिलै छुट्छ, त्यसरी नै हामीलाई मृत्युको बन्धनबाट मुक्त गरी अमरत्व प्रदान गर्नुहोस्।'}),
-  build(c,d,s){ return assemble([ headBlocks(c,'मन्त्र',s),
-    [verseBlock(c,d.mantra,s,54,42*s,C.goldHi)], [ruleBlock(s,34*s)], [bodyBlock(c,d.meaning,s,40,32*s,C.ink)] ]); },
-  prompt:()=>`नेपाली ज्योतिषी भएर "मन्त्र" कार्ड बनाउनुहोस्:\nमन्त्र: <संस्कृत मन्त्र, हरेक पंक्ति नयाँ लाइनमा>\nअर्थ: <नेपालीमा सरल अर्थ>`,
-  parse(t){const d={};const mm=t.match(/मन्त्र\s*:([\s\S]*?)(?:अर्थ\s*:|$)/);const am=t.match(/अर्थ\s*:([\s\S]*)/);if(mm)d.mantra=mm[1].trim();if(am)d.meaning=am[1].trim();return d;},
-  caption:d=>`आजको मन्त्र 🕉️\n\n${(d.mantra||'').replace(/\n/g,' ')}\n\nअर्थ: ${d.meaning||''}\n\nयो मन्त्र दिनको ३ पटक जप गर्नुहोस्। Save गर्नुहोस्, दैनिक मन्त्रका लागि Follow गर्नुहोस् 🙏\n\n#मन्त्र #Mantra #VidhiChakra #SanatanDharma #Shiva #Nepal` };
-
-CARDS.rashifal={ id:'rashifal', label:'राशिफल', animatable:true,
-  sample:()=>({sign:'मेष राशि',prediction:'आज आत्मविश्वास उच्च रहनेछ। कार्यक्षेत्रमा नयाँ अवसर आउन सक्छ। आर्थिक मामिलामा सावधानी अपनाउनुहोस्। साँझ परिवारसँग समय राम्रो बित्नेछ।',keywords:['शुभ रङ: रातो','शुभ अंक: ९','ग्रह: मंगल']}),
-  build(c,d,s){ const parts=[ headBlocks(c,'राशिफल',s),
-    [heroBlock(c,d.sign,s,90,32,0.84,C.goldHi,true)], [ruleBlock(s,30*s)], [bodyBlock(c,d.prediction,s,44,30*s,C.ink)] ];
-    const kw=(d.keywords||[]).filter(Boolean);
-    if(kw.length){ const line=kw.join('     ·     '); fLab(c,32*s); const font=c.font;
-      parts.push([{gap:42*s,h:38*s,draw:(cx,y)=>{c.font=font; centerOne(c,line,cx,y+30*s,C.gold);}}]); }
-    return assemble(parts); },
-  prompt:()=>`नेपाली ज्योतिषी भएर आजको "राशिफल" बनाउनुहोस्:\nराशि: <राशिको नाम>\nभविष्यवाणी: <३-४ वाक्य>\nसंकेत: शुभ रङ, शुभ अंक, ग्रह (कमाले छुट्याउनुहोस्)`,
-  parse(t){const d={keywords:[]};t.split('\n').forEach(l=>{const[k,...r]=l.split(':');const v=r.join(':').trim();if(!v)return;if(/भविष्य|prediction/i.test(k))d.prediction=v;else if(/संकेत|keyword|शुभ|ग्रह/i.test(k))d.keywords=v.split(/[,·]/).map(x=>x.trim()).filter(Boolean);else if(/राशि|sign/i.test(k))d.sign=v;});return d;},
-  caption:d=>`${d.sign||'आजको राशिफल'} ✨\n\n${d.prediction||''}\n\n${(d.keywords||[]).join(' · ')}\n\nतपाईंको राशि कुन हो? Comment 👇 दैनिक राशिफलका लागि Follow र Save गर्नुहोस्।\n\n#राशिफल #Rashifal #Horoscope #VidhiChakra #Astrology #Nepal` };
-
-CARDS.tathya={ id:'tathya', label:'तथ्य', animatable:true,
-  sample:()=>({number:'१०८',heading:'किन १०८ नै?',fact:'जप माला र मन्त्रमा १०८ अंक पवित्र मानिन्छ। यो सूर्य र पृथ्वीको दूरी (सूर्यको व्यासको लगभग १०८ गुणा) सँग मेल खान्छ। १२ राशि × ९ ग्रह = १०८ — सम्पूर्ण ब्रह्माण्डको प्रतीक।'}),
-  build(c,d,s){ return assemble([
-    [{gap:0,h:38*s,draw:(cx,y)=>{ fLab(c,34*s); centerOne(c,'तथ्य',cx,y+30*s,C.gold); }}],
-    [{gap:18*s,h:200*s,draw:(cx,y)=>{ fDev(c,210*s); const t=d.number||'?'; const w=c.measureText(t).width;
-      c.save(); c.shadowColor='rgba(240,207,107,0.5)'; c.shadowBlur=34; c.fillStyle=C.goldHi; c.textAlign='left'; c.fillText(t,cx-w/2,y+165*s); c.restore(); }}],
-    [heroBlock(c,d.heading,s,66,30,0.84,C.hero,true)], [ruleBlock(s,30*s)], [bodyBlock(c,d.fact,s,42,30*s,C.ink)] ]); },
-  prompt:()=>`नेपाली ज्योतिषी भएर रोचक "तथ्य" कार्ड बनाउनुहोस्:\nअंक: <संख्या/प्रतीक>\nशीर्षक: <छोटो प्रश्न/शीर्षक>\nतथ्य: <२-३ वाक्य>`,
-  parse(t){const d={};t.split('\n').forEach(l=>{const[k,...r]=l.split(':');const v=r.join(':').trim();if(!v)return;if(/अंक|number/i.test(k))d.number=v;else if(/शीर्षक|heading/i.test(k))d.heading=v;else if(/तथ्य|fact/i.test(k))d.fact=v;});return d;},
-  caption:d=>`${d.heading||'रोचक तथ्य'} — ${d.number||''} 🤯\n\n${d.fact||''}\n\nथाहा थियो? Comment 👇 यस्ता तथ्यका लागि Follow र Save गर्नुहोस्।\n\n#रोचकतथ्य #DidYouKnow #VidhiChakra #SanatanDharma #Nepal` };
-
-CARDS.jeevan={ id:'jeevan', label:'जीवन', animatable:true,
-  sample:()=>({title:'कठोर सत्य',font:'mukta',color:'multi',lines:[
-    'जब पैसा हुँदैन, नाताले वास्ता गर्दैन र साथीले सहयोग गर्दैन।',
-    'संसार सुखमा अगाडि बढ्छ, तर दुःखमा पछाडि हट्छ।',
-    'अस्पताललाई पैसा चाहिन्छ, पीडा होइन — सम्बन्ध पनि उस्तै भएको छ।',
-    'जसले आज तिम्रो मजाक उडाउँछ, भोलि त्यसको ठाउँमा तिमी पनि हुन सक्छौ।',
-    'सफलता ढिलो आउँछ, तर आउँछ — हरेस नखाऊ।'],
-    closing:'समय सबैको आउँछ — धैर्य राख र असल बन।'}),
-  build(c,d,s){ const parts=[]; const colL=W*0.165, wrapw=W*0.905-colL;
-    // emotive title in a highlighter box + underline (centered)
-    fHead(c,82*s); const tl=wrapLines(c,d.title||'',W*0.76); const tfont=c.font; const tlh=82*s*1.12;
-    parts.push([{gap:0,h:tl.length*tlh+34*s,draw:(cx,y)=>{ c.font=tfont; c.textAlign='left';
-      tl.forEach((ln,i)=>{ const w=c.measureText(ln).width; const ly=y+82*s*0.82+i*tlh; c.fillStyle='rgba(247,205,80,0.6)'; roundRect(c,cx-w/2-20*s,ly-60*s,w+40*s,76*s,12*s); c.fill(); });
-      tl.forEach((ln,i)=>{ const w=c.measureText(ln).width; const ly=y+82*s*0.82+i*tlh; c.fillStyle='#B0341F'; c.fillText(ln,cx-w/2,ly); });
-      const uy=y+tl.length*tlh+12*s; c.strokeStyle='#B0341F'; c.lineWidth=5*s; c.beginPath(); c.moveTo(cx-130*s,uy); c.lineTo(cx+130*s,uy); c.stroke(); }}]);
-    // statements: left-aligned, color-coded, bulleted (high readability)
-    (d.lines||[]).slice(0,6).forEach((ln,i)=>{ setTextFont(c,47*s,d.font||'mukta'); const col=(d.color&&d.color!=='multi'&&TEXTCOLORS[d.color])?TEXTCOLORS[d.color].c:JCOL[i%JCOL.length]; const lines=wrapLines(c,ln,wrapw-34*s); const font=c.font; const lh=47*s*1.4;
-      parts.push([{gap:i===0?62*s:38*s,h:lines.length*lh,draw:(cx,y)=>{ c.font=font; c.textAlign='left';
-        c.fillStyle=col; c.beginPath(); c.arc(colL,y+47*s*0.42,9*s,0,Math.PI*2); c.fill();
-        c.fillStyle=col; lines.forEach((l,j)=>c.fillText(l,colL+32*s,y+47*s*0.82+j*lh)); }}]); });
-    // closing takeaway (centered, bold brown)
-    if(d.closing){ fHead(c,46*s,800); const cl=wrapLines(c,'“'+d.closing+'”',W*0.8); const font=c.font; const lh=46*s*1.3;
-      parts.push([{gap:58*s,h:cl.length*lh,draw:(cx,y)=>{ c.font=font; c.textAlign='left'; c.fillStyle='#7A4A1E'; cl.forEach((l,j)=>{ const w=c.measureText(l).width; c.fillText(l,cx-w/2,y+46*s*0.82+j*lh); }); }}]); }
-    return assemble(parts); },
-  prompt:()=>`नेपालीमा relatable "जीवन सत्य"/motivational पोस्ट बनाउनुहोस् (धार्मिक होइन, साधारण जीवनसँग सम्बन्धित)। यो ढाँचामा:\nशीर्षक: <छोटो भावनात्मक शीर्षक>\nवाक्य: <relatable सत्य १>\nवाक्य: <relatable सत्य २>\nवाक्य: <relatable सत्य ३>\nवाक्य: <relatable सत्य ४>\nवाक्य: <relatable सत्य ५>\nनिष्कर्ष: <एक वाक्यको सार>`,
-  parse(t){const d={lines:[]};t.split('\n').forEach(l=>{const[k,...r]=l.split(':');const v=r.join(':').trim();if(!v)return;if(/शीर्षक|title/i.test(k))d.title=v;else if(/निष्कर्ष|सार|conclusion/i.test(k))d.closing=v;else if(/वाक्य|सत्य|बुँदा|line|point/i.test(k))d.lines.push(v);});return d;},
-  caption:d=>`${d.title||'जीवन सत्य'} 💯\n\n${(d.lines||[]).join('\n\n')}\n\n${d.closing?'“'+d.closing+'”':''}\n\nतपाईंलाई कुन कुरा relate भयो? Comment 👇 यस्तै कुराका लागि Follow र Save गर्नुहोस्।\n\n#जीवन #LifeQuotes #Nepali #VidhiChakra #Motivation #NepaliQuotes` };
-
-CARDS.prerana={ id:'prerana', label:'प्रेरणा', animatable:true,
-  sample:()=>({title:'छोड्न सिक',
-    body:'जीवनमा कहिलेकाहीँ केही कुरा छोड्नु नै राम्रो हुन्छ — त्यो प्रश्न जसको उत्तर कहिल्यै भेटिँदैन, त्यो हात जुन समयमा साथ दिँदैन, र त्यो सम्बन्ध जहाँ हाम्रो कुनै महत्त्व हुँदैन। छोड्न सिक्नु हार होइन; आफूलाई माया गर्न सिक्नु हो।',
-    author:'विधि चक्र',font:'tiro',color:'ink'}),
-  build(c,d,s){ const parts=[];
-    // TITLE — fixed style (crimson ink Tiro serif + manuscript rules), text comes from parse
-    fDev(c,86*s); const tl=wrapLines(c,d.title||'',W*0.76); const tfont=c.font; const tlh=86*s*1.12;
-    parts.push([{gap:0,h:tl.length*tlh+50*s,draw:(cx,y)=>{ c.font=tfont; c.textAlign='left';
-      c.strokeStyle='#9E2B25'; c.lineWidth=3*s; c.beginPath(); c.moveTo(cx-160*s,y-4*s); c.lineTo(cx+160*s,y-4*s); c.stroke();
-      tl.forEach((ln,i)=>{ const w=c.measureText(ln).width; c.fillStyle='#9E2B25'; c.fillText(ln,cx-w/2,y+86*s*0.82+i*tlh); });
-      const by=y+tl.length*tlh+20*s; c.beginPath(); c.moveTo(cx-160*s,by); c.lineTo(cx+160*s,by); c.stroke();
-      c.save(); c.translate(cx,by); c.rotate(Math.PI/4); c.fillStyle='#9E2B25'; c.fillRect(-7*s,-7*s,14*s,14*s); c.restore(); }}]);
-    // BODY — one flowing ink paragraph (fixed sepia, Tiro serif), left-aligned for readability
-    setTextFont(c,50*s,d.font||'tiro'); const lx=W*0.10; const bl=wrapLines(c,d.body||'',W*0.80); const bfont=c.font; const blh=50*s*1.5;
-    parts.push([{gap:58*s,h:bl.length*blh,draw:(cx,y)=>{ c.font=bfont; c.textAlign='left'; c.fillStyle=(TEXTCOLORS[d.color]||{c:'#241407'}).c; bl.forEach((l,j)=>c.fillText(l,lx,y+50*s*0.82+j*blh)); }}]);
-    if(d.author){ fEngI(c,34*s); const af=c.font; parts.push([{gap:50*s,h:44*s,draw:(cx,y)=>{ c.font=af; c.textAlign='left'; const t='— '+d.author; const w=c.measureText(t).width; c.fillStyle='#7A5A38'; c.fillText(t,cx-w/2,y+30*s); }}]); }
-    return assemble(parts); },
-  prompt:()=>`नेपालीमा एउटा गहिरो, भावुक "प्रेरणादायी विचार/कथा" लेख्नुहोस् (relatable; धार्मिक नभए पनि हुन्छ)। यो ढाँचामा:\nशीर्षक: <छोटो भावुक शीर्षक, जस्तै "छोड्न सिक">\nविचार: <१ अनुच्छेद, ४-६ वाक्यको प्रवाहमय प्रेरणादायी विचार>`,
-  parse(t){const d={};const g=re=>{const m=t.match(re);return m?m[1].trim():''};d.title=g(/शीर्षक\s*:(.*)/);const bm=t.match(/विचार\s*:([\s\S]*?)(?:लेखक\s*:|$)/);if(bm)d.body=bm[1].trim();d.author=g(/लेखक\s*:(.*)/)||'विधि चक्र';return d;},
-  caption:d=>`${d.title||'प्रेरणा'} 🥀\n\n${d.body||''}\n\n${d.author?'— '+d.author:''}\n\nमन छुने लाग्यो? Comment 👇 यस्तै प्रेरणादायी विचारका लागि Follow र Save गर्नुहोस्।\n\n#प्रेरणा #Motivation #NepaliQuotes #VidhiChakra #जीवन #LifeLessons` };
-
-CARDS.bhanai={ id:'bhanai', label:'भनाइ', animatable:true,
-  sample:()=>({name:'ओशो',statement:'कसैलाई थाहा होस् या नहोस्, सबैको विवेकले यो जान्दछ — तिनीहरू कहाँ सही थिए र कहाँ गलत थिए।',statement2:'',font:'mukta',color:'black',photoImg:null}),
-  build(c,d,s){ const parts=[]; const R=168*s;
-    // photo circle (uploaded) or soft placeholder
-    parts.push([{gap:0,h:R*2+10*s,draw:(cx,y)=>{ const ccy=y+R;
-      c.save(); c.beginPath(); c.arc(cx,ccy,R,0,Math.PI*2); c.closePath();
-      if(d.photoImg){ c.clip(); const img=d.photoImg; const ir=img.width/img.height; let dw,dh;
-        if(ir>1){ dh=R*2; dw=dh*ir; } else { dw=R*2; dh=dw/ir; }
-        c.drawImage(img,cx-dw/2,ccy-dh/2,dw,dh); }
-      else { const g=c.createLinearGradient(cx-R,ccy-R,cx+R,ccy+R); g.addColorStop(0,'#EFE6CE'); g.addColorStop(1,'#D9C896'); c.fillStyle=g; c.fill();
-        c.clip(); fDev(c,R*0.95); c.fillStyle='rgba(120,90,30,0.55)'; c.textAlign='left'; const t='ॐ'; const w=c.measureText(t).width; c.fillText(t,cx-w/2,ccy+R*0.34); }
-      c.restore();
-      c.strokeStyle='rgba(160,120,50,0.55)'; c.lineWidth=4*s; c.beginPath(); c.arc(cx,ccy,R+2*s,0,Math.PI*2); c.stroke(); }}]);
-    // speaker line — fixed style (red, bold) + 🗣️, name from parse
-    fHead(c,50*s,800); const sf=c.font;
-    parts.push([{gap:26*s,h:62*s,draw:(cx,y)=>{ c.font=sf; c.textAlign='left'; const t=(d.name||'')+' भन्नुहन्छ... 🗣️'; const w=c.measureText(t).width; c.fillStyle='#C0392B'; c.fillText(t,cx-w/2,y+44*s); }}]);
-    // main statement — centered, bold, chosen font/color
-    setTextFont(c,58*s,d.font||'mukta'); const st1=wrapLines(c,d.statement||'',W*0.84); const f1=c.font; const lh1=58*s*1.42;
-    parts.push([{gap:48*s,h:st1.length*lh1,draw:(cx,y)=>{ c.font=f1; c.textAlign='left'; c.fillStyle=(TEXTCOLORS[d.color]||TEXTCOLORS.black).c;
-      st1.forEach((l,j)=>{ const w=c.measureText(l).width; c.fillText(l,cx-w/2,y+58*s*0.82+j*lh1); }); }}]);
-    if(d.statement2){ setTextFont(c,44*s,d.font||'mukta'); const st2=wrapLines(c,d.statement2,W*0.8); const f2=c.font; const lh2=44*s*1.4;
-      parts.push([{gap:42*s,h:st2.length*lh2,draw:(cx,y)=>{ c.font=f2; c.textAlign='left'; c.fillStyle='rgba(40,35,25,0.78)';
-        st2.forEach((l,j)=>{ const w=c.measureText(l).width; c.fillText(l,cx-w/2,y+44*s*0.82+j*lh2); }); }}]); }
-    // praying hands close
-    parts.push([{gap:62*s,h:108*s,draw:(cx,y)=>{ fDev(c,102*s); c.textAlign='left'; const t='🙏'; const w=c.measureText(t).width; c.fillText(t,cx-w/2,y+92*s); }}]);
-    return assemble(parts); },
-  prompt:()=>`तपाईं content creator हुनुहुन्छ। कुनै प्रसिद्ध व्यक्ति/पात्र (जस्तै राम, सीता, कृष्ण, बुद्ध, ओशो) को नाममा एक गहिरो "भनाइ" बनाउनुहोस् नेपालीमा। यो ढाँचामा:\nनाम: <व्यक्ति/पात्रको नाम मात्र, जस्तै "ओशो">\nभनाइ: <मुख्य गहिरो भनाइ, १-३ वाक्य>\nभनाइ२: <वैकल्पिक थप विचार/प्रश्न, १-२ वाक्य — नचाहिए छोड्नुहोस्>`,
-  parse(t){const d={};const g=re=>{const m=t.match(re);return m?m[1].trim():''};d.name=g(/नाम\s*:(.*)/);d.statement2=g(/भनाइ\s*२\s*:(.*)/)||g(/भनाइ2\s*:(.*)/);const bm=t.match(/भनाइ\s*:([\s\S]*?)(?:भनाइ\s*२\s*:|भनाइ2\s*:|$)/);if(bm)d.statement=bm[1].trim();return d;},
-  caption:d=>`${d.name||''} भन्नुहुन्छ... 🗣️\n\n"${d.statement||''}"\n\n${d.statement2?d.statement2+'\n\n':''}यो भनाइ कस्तो लाग्यो? Comment 👇 यस्तै गहिरा भनाइहरूका लागि Follow र Save गर्नुहोस्।\n\n#भनाइ #Quotes #VidhiChakra #SanatanDharma #Nepal #Wisdom` };
-
-CARDS.gita={ id:'gita', label:'गीता', krishna:true, animatable:true,
-  sample:()=>({ref:'अध्याय २ · श्लोक ४७',shloka:'कर्मण्येवाधिकारस्ते\nमा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्\nमा ते सङ्गोऽस्त्वकर्मणि॥',meaning:'तिम्रो अधिकार कर्ममा मात्र छ, फलमा कहिल्यै होइन। कर्मको फलको कारण तिमी नबन, कर्म नगर्नेतिर पनि आसक्त नहोऊ।',lesson:'फलको चिन्ता त्यागेर निष्काम कर्म गर — यही गीताको सार हो।'}),
-  build(c,d,s){ const parts=[
-    [{gap:0,h:140*s,draw:(cx,y)=>{ c.save(); c.translate(cx,y+70*s);
-      c.shadowColor='rgba(240,207,107,0.6)';c.shadowBlur=32;c.strokeStyle=C.goldHi;c.lineWidth=3.6;c.beginPath();c.arc(0,0,70*s,0,Math.PI*2);c.stroke();c.shadowBlur=0;
-      c.beginPath();c.arc(0,0,70*s*0.26,0,Math.PI*2);c.stroke();c.strokeStyle=C.gold;c.lineWidth=2.4;
-      for(let i=0;i<16;i++){c.beginPath();c.rotate(Math.PI/8);c.moveTo(0,70*s*0.26);c.lineTo(0,70*s);c.stroke();} c.restore(); }}],
-    [{gap:34*s,h:36*s,draw:(cx,y)=>{ fLab(c,32*s); centerOne(c,'श्रीमद्भगवद्गीता',cx,y+28*s,C.goldHi); }}],
-    [{gap:8*s,h:34*s,draw:(cx,y)=>{ fLab(c,30*s,600); centerOne(c,d.ref||'',cx,y+26*s,C.gold); }}],
-    [verseBlock(c,d.shloka,s,52,36*s,'#FFF8E6')], [ruleBlock(s,30*s)],
-    [bodyBlock(c,d.meaning,s,40,28*s,C.ink)] ];
-    if(d.lesson) parts.push([heroBlock(c,'🪔 '+d.lesson,s,38,30,0.82,C.goldHi)]);
-    return assemble(parts); },
-  prompt:()=>`नेपाली ज्योतिषी भएर भगवद्गीताको "श्लोक" कार्ड बनाउनुहोस्:\nसन्दर्भ: <अध्याय X · श्लोक Y>\nश्लोक: <संस्कृत श्लोक, हरेक पंक्ति नयाँ लाइनमा>\nअर्थ: <नेपालीमा अर्थ>\nशिक्षा: <एक वाक्यको जीवन शिक्षा>`,
-  parse(t){const d={};const g=re=>{const m=t.match(re);return m?m[1].trim():'';};d.ref=g(/सन्दर्भ\s*:(.*)/);const sm=t.match(/श्लोक\s*:([\s\S]*?)(?:अर्थ\s*:|$)/);if(sm)d.shloka=sm[1].trim();const am=t.match(/अर्थ\s*:([\s\S]*?)(?:शिक्षा\s*:|$)/);if(am)d.meaning=am[1].trim();d.lesson=g(/शिक्षा\s*:(.*)/);return d;},
-  caption:d=>`श्रीमद्भगवद्गीता — ${d.ref||''} 🙏\n\n${(d.shloka||'').replace(/\n/g,' ')}\n\nअर्थ: ${d.meaning||''}\n\n${d.lesson||''}\n\nदैनिक श्लोकका लागि Follow गर्नुहोस्, परिवारसँग Share गर्नुहोस् 🪔\n\n#भगवद्गीता #BhagavadGita #VidhiChakra #Krishna #SanatanDharma #Nepal` };
-
-CARDS.quiz={ id:'quiz', label:'क्विज', animatable:true, isQuiz:true,
-  sample:()=>({questions:[
-    {q:'भगवद्गीता कति अध्यायमा विभाजित छ?',opts:['१४','१८','२४','१२'],correct:1,time:5},
-    {q:'महादेवको त्रिशूल केको प्रतीक हो?',opts:['तीन गुण','तीन लोक','तीन काल','माथिका सबै'],correct:3,time:5},
-    {q:'कुन ग्रहलाई नवग्रहको राजा भनिन्छ?',opts:['चन्द्र','मंगल','सूर्य','बृहस्पति'],correct:2,time:5}]}),
-  build(c,d,s){ return quizFrame(c,d,s,{qi:0,reveal:0,countdown:null}); },
-  prompt:()=>`नेपाली ज्योतिषी भएर ३ प्रश्नको क्विज बनाउनुहोस् (सनातन धर्म/ज्योतिष)। ठ्याक्कै यो ढाँचामा लेख्नुहोस्:\n\nप्रश्न: <प्रश्न १>\nक) <विकल्प>\nख) <विकल्प>\nग) <विकल्प>\nघ) <विकल्प>\nसही: ख\n\nप्रश्न: <प्रश्न २>\n...\n(हरेक प्रश्नबीच खाली लाइन। ३ प्रश्न।)`,
-  parse(t){ const map={'क':0,'ख':1,'ग':2,'घ':3,'a':0,'b':1,'c':2,'d':3,'१':0,'२':1,'३':2,'४':3,'1':0,'2':1,'3':2,'4':3};
-    const qs=[]; let cur=null;
-    t.split('\n').forEach(raw=>{ const l=raw.trim(); if(!l) return;
-      if(/(प्रश्न|प्रश्\.|question|^q\b|^q[\s:.\)])/i.test(l)){ const txt=l.replace(/^.*?(प्रश्न|question|q)\s*[०-९0-9]*\s*[:.\)\-]?\s*/i,'').trim(); cur={q:txt||l,opts:[],correct:0,time:5}; qs.push(cur); return; }
-      if(/^\s*(सही|सहि|उत्तर|correct|answer|ans)/i.test(l)){ if(cur){ let rest=l.replace(/^\s*(सही\s*उत्तर|सही|सहि|उत्तर|correct\s*answer|correct|answer|ans)\s*[:.\)\-]?\s*/i,'').trim();
-        const m2=rest.match(/(?:^|[\s\(])([कखगघabcdABCD१२३४1234])(?:[\s\)\.:\-]|$)/);
-        if(m2 && map[m2[1].toLowerCase()]!=null) cur.correct=map[m2[1].toLowerCase()];
-        else { const c0=rest.charAt(0).toLowerCase(); if(map[c0]!=null) cur.correct=map[c0]; } } return; }
-      const mm=l.match(/^\(?\s*([कखगघabcdABCD१२३४1234])\s*[\.\):\-]\s*(.+)$/);
-      if(mm && cur){ const idx=map[mm[1].toLowerCase()]!=null?map[mm[1].toLowerCase()]:map[mm[1]]; if(idx!=null){ cur.opts[idx]=mm[2].trim().replace(/\s*[\(\[]?(✓|✔|सही|correct)[\)\]]?\s*$/i,'').trim(); if(/✓|✔|सही|correct/i.test(raw)) cur.correct=idx; return; } }
-    });
-    return {questions: qs.filter(q=>q.q)}; },
-  caption:d=>`क्विज समय! 🧠 कति सही गर्नुहुन्छ?\n\n${(d.questions||[]).map((q,i)=>(DEV[i]||i+1)+'. '+q.q).join('\n')}\n\nजवाफ Comment 👇 (उत्तर भिडियोमा!) यस्ता क्विजका लागि Follow र Save गर्नुहोस्।\n\n#क्विज #Quiz #SanatanDharma #VidhiChakra #Nepal` };
-
-/* quiz frame: header + progress/time pills + white question + gold-badged cream options */
-function quizFrame(c,d,s,st){
-  const qs=d.questions||[]; const q=qs[st.qi]; if(!q) return {blocks:[{gap:0,h:0,draw:()=>{}}],total:0};
-  const parts=[];
-  parts.push([{gap:0,h:88*s,draw:(cx,y)=>chakra(c,cx,y+44*s,44*s,true)}]);
-  parts.push([{gap:28*s,h:34*s,draw:(cx,y)=>{ fLab(c,32*s); centerOne(c,'सनातन क्विज',cx,y+28*s,C.gold); }}]);
-  // progress pill + time pill side by side
-  parts.push([{gap:16*s,h:48*s,draw:(cx,y)=>{
-    const prog='प्रश्न '+devNum(st.qi+1)+' / '+devNum(qs.length); const tlab='⏱ '+devNum(q.time||5)+'s';
-    fLab(c,26*s); const pad=20*s,gp=14*s,h=44*s; const w1=c.measureText(prog).width+pad*2, w2=c.measureText(tlab).width+pad*2;
-    let x=cx-(w1+gp+w2)/2;
-    drawPill(c,x,y,w1,h,'rgba(212,175,55,0.14)','rgba(212,175,55,0.45)'); fLab(c,26*s); centerOne(c,prog,x+w1/2,y+h/2+9*s,C.goldHi); x+=w1+gp;
-    drawPill(c,x,y,w2,h,'rgba(116,224,124,0.12)','rgba(116,224,124,0.45)'); fLab(c,26*s); centerOne(c,tlab,x+w2/2,y+h/2+9*s,C.greenHi);
-  }}]);
-  parts.push([heroBlock(c,q.q,s,60,40,0.86,C.hero,true)]);
-  const optW=W*0.82, optL=(W-optW)/2;
-  (q.opts||[]).slice(0,4).forEach((o,i)=>{
-    fDev(c,40*s); const tw=optW-150*s; const ol=wrapLines(c,o||'',tw); const font=c.font;
-    const h=Math.max(108*s, ol.length*46*s+56*s);
-    parts.push([{gap:i===0?44*s:22*s,h,draw:(cx,y)=>{
-      const correct=i===q.correct && st.reveal>0; const a=clamp(st.reveal,0,1);
-      const g=c.createLinearGradient(optL,y,optL,y+h);
-      if(correct){ g.addColorStop(0,`rgba(36,140,62,${0.5+0.3*a})`); g.addColorStop(1,`rgba(22,95,40,${0.5+0.3*a})`); }
-      else { g.addColorStop(0,'rgba(42,52,104,0.55)'); g.addColorStop(1,'rgba(20,26,62,0.55)'); }
-      c.fillStyle=g; roundRect(c,optL,y,optW,h,22*s); c.fill();
-      c.lineWidth=2.4; c.strokeStyle=correct?C.greenHi:OPTB[i]; roundRect(c,optL,y,optW,h,22*s); c.stroke();
-      // filled badge (gold normally, green when correct) with dark letter
-      const bx=optL+60*s, by=y+h/2;
-      c.beginPath(); c.fillStyle=correct?C.green:OPTC[i]; c.arc(bx,by,34*s,0,Math.PI*2); c.fill();
-      fLab(c,34*s); centerOne(c,KAKHA[i],bx,by+12*s,correct?'#EAFBE9':'#13183A');
-      // option text — warm cream, clearly secondary to the white question
-      c.font=font; c.textAlign='left'; c.fillStyle=correct?'#EFFDEC':'#ECE0C4';
-      const tY=by-(ol.length-1)*23*s+12*s; ol.forEach((ln,j)=>c.fillText(ln, optL+112*s, tY+j*46*s));
-      if(correct){ fLab(c,32*s); const ck='✓'; const cw=c.measureText(ck).width; c.fillStyle=C.greenHi; c.fillText(ck, optL+optW-44*s-cw, by+11*s); }
-    }}]);
-  });
-  if(st.countdown!=null && st.reveal===0){
-    parts.push([{gap:38*s,h:86*s,draw:(cx,y)=>{ c.save(); c.translate(cx,y+43*s);
-      c.strokeStyle='rgba(212,175,55,0.28)';c.lineWidth=6*s;c.beginPath();c.arc(0,0,37*s,0,Math.PI*2);c.stroke();
-      c.strokeStyle=C.goldHi;c.lineWidth=6*s;c.beginPath();c.arc(0,0,37*s,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(st.countFrac||0,0,1));c.stroke();
-      fDev(c,46*s); centerOne(c,devNum(st.countdown),0,16*s,C.goldHi); c.restore(); }}]);
-  }
-  return assemble(parts);
-}
-function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
-function drawPill(c,x,y,w,h,fill,stroke){ c.fillStyle=fill; roundRect(c,x,y,w,h,h/2); c.fill(); c.lineWidth=1.6; c.strokeStyle=stroke; roundRect(c,x,y,w,h,h/2); c.stroke(); }
-
-/* ============================ STATE + RENDER ============================ */
-const state={}; let activeType='gyan';
-Object.keys(CARDS).forEach(k=>state[k]=CARDS[k].sample());
-function renderTo(c,W,H,type,opt){ ctxRef=c; const card=CARDS[type]; c.clearRect(0,0,W,H); paintBase(c,W,H,type);
-  const paper=(type==='jeevan'||type==='prerana'||type==='bhanai'); let tf=paper?0.085:0.12, bf=paper?0.10:0.15; if(type==='bhanai'){tf=0.05;bf=0.075;}
-  fitAndRender(c,W,H,tf,bf,(s)=>card.build(c,state[type],s),Object.assign({top:(type==='jeevan')},opt||{})); footer(c,W,H,paper); }
-function renderPreview(){ renderTo(ctx,W,H9,activeType,{reveal:1,dy:0}); }
-
-/* ============================ TABS + PANELS ============================ */
-const tabsEl=document.getElementById('tabs');
-const order=['gyan','upaya','prashna','mantra','rashifal','tathya','jeevan','prerana','bhanai','gita','quiz','carousel'];
-const LABELS={gyan:'ज्ञान',upaya:'उपाय',prashna:'प्रश्न',mantra:'मन्त्र',rashifal:'राशिफल',tathya:'तथ्य',jeevan:'जीवन',prerana:'प्रेरणा',bhanai:'भनाइ',gita:'गीता',quiz:'क्विज',carousel:'क्यारौसेल'};
-order.forEach(k=>{ const t=document.createElement('div'); t.className='tab'+(k===activeType?' on':''); t.textContent=LABELS[k]; t.dataset.k=k; t.onclick=()=>selectTab(k); tabsEl.appendChild(t); });
-function selectTab(k){ activeType=k; [...tabsEl.children].forEach(t=>t.classList.toggle('on',t.dataset.k===k));
-  const iob=document.getElementById('ioBox'); if(iob) iob.value='';
-  const ioh=document.getElementById('ioHint'); if(ioh) ioh.textContent='सुझाव: AI को जवाफ बाकसमा टाँसेर "फिल्ड भर्नुहोस्" थिच्नुहोस्।';
-  if(k==='carousel'){ showCarousel(true); } else { showCarousel(false); buildPanel(k); renderPreview(); } }
-
+/* ============================ PANEL / UI ============================ */
 const panel=document.getElementById('panel');
-function fld(label,value,oninput,area){ const d=document.createElement('div'); d.className='field';
-  const l=document.createElement('label'); l.textContent=label; d.appendChild(l);
-  const i=document.createElement(area?'textarea':'input'); if(area)i.rows=area; i.value=value||''; i.oninput=()=>oninput(i.value); d.appendChild(i); return d; }
-function listEditor(label,arr,onchange,max){ const wrap=document.createElement('div'); wrap.className='field';
+function fld(label,value,oninput,area){ const wrap=document.createElement('div'); wrap.className='field';
   const l=document.createElement('label'); l.textContent=label; wrap.appendChild(l);
-  function redraw(){ [...wrap.querySelectorAll('.row,.mini')].forEach(e=>e.remove());
-    arr.forEach((v,i)=>{ const row=document.createElement('div'); row.className='row';
-      const n=document.createElement('div'); n.className='num'; n.textContent=DEV[i]||i+1; row.appendChild(n);
-      const ta=document.createElement('textarea'); ta.rows=2; ta.value=v; ta.oninput=()=>{arr[i]=ta.value;onchange();}; row.appendChild(ta);
-      const x=document.createElement('button'); x.className='x'; x.textContent='×'; x.onclick=()=>{arr.splice(i,1);onchange();redraw();}; row.appendChild(x); wrap.appendChild(row); });
-    if(arr.length<(max||5)){ const add=document.createElement('button'); add.className='mini'; add.textContent='+ थप्नुहोस्'; add.onclick=()=>{arr.push('');onchange();redraw();}; wrap.appendChild(add); } }
-  redraw(); return wrap; }
-function quizEditor(d,onchange){ const wrap=document.createElement('div'); wrap.className='field';
-  const l=document.createElement('label'); l.textContent='प्रश्नहरू (४ विकल्प, सही चिन्ह लगाउनुहोस्)'; wrap.appendChild(l);
-  function redraw(){ [...wrap.querySelectorAll('.quiz-q,.mini')].forEach(e=>e.remove());
-    d.questions.forEach((q,qi)=>{ const box=document.createElement('div'); box.className='quiz-q';
-      const qta=document.createElement('textarea'); qta.rows=2; qta.value=q.q; qta.placeholder='प्रश्न '+(qi+1); qta.oninput=()=>{q.q=qta.value;onchange();}; box.appendChild(qta);
-      if(!q.opts)q.opts=['','','',''];
-      q.opts.slice(0,4).forEach((o,oi)=>{ const row=document.createElement('div'); row.className='opt';
-        const pick=document.createElement('button'); pick.className='pick'+(q.correct===oi?' on':''); pick.textContent=KAKHA[oi]; pick.onclick=()=>{q.correct=oi;onchange();redraw();}; row.appendChild(pick);
-        const inp=document.createElement('input'); inp.value=o; inp.oninput=()=>{q.opts[oi]=inp.value;onchange();}; row.appendChild(inp); box.appendChild(row); });
-      if(q.time==null)q.time=5;
-      const trow=document.createElement('div'); trow.style.cssText='display:flex;gap:6px;align-items:center;margin-top:2px;';
-      const tl=document.createElement('span'); tl.textContent='⏱ समय:'; tl.style.cssText='font-size:12px;color:var(--ink-muted);'; trow.appendChild(tl);
-      [3,5,10].forEach(sec=>{ const b=document.createElement('button'); b.textContent=sec+'s'; b.style.cssText='padding:5px 11px;border-radius:8px;font-size:13px;cursor:pointer;border:1px solid var(--line);'+((q.time===sec)?'background:#1F7A36;border-color:#1F7A36;color:#fff;font-weight:700;':'background:transparent;color:var(--ink-muted);'); b.onclick=()=>{q.time=sec;onchange();redraw();}; trow.appendChild(b); });
-      box.appendChild(trow);
-      const del=document.createElement('button'); del.className='mini'; del.textContent='प्रश्न हटाउनुहोस्'; del.onclick=()=>{d.questions.splice(qi,1);onchange();redraw();}; box.appendChild(del); wrap.appendChild(box); });
-    if(d.questions.length<5){ const add=document.createElement('button'); add.className='mini'; add.textContent='+ प्रश्न थप्नुहोस्'; add.onclick=()=>{d.questions.push({q:'',opts:['','','',''],correct:0,time:5});onchange();redraw();}; wrap.appendChild(add); } }
-  redraw(); return wrap; }
-
-function fontSelect(d,re){ const w=document.createElement('div'); w.className='field';
-  const l=document.createElement('label'); l.textContent='अक्षर शैली · Font'; w.appendChild(l);
-  const sel=document.createElement('select'); sel.style.cssText="font-family:Mukta;font-size:15px;color:#F0E6D2;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:10px 11px;";
-  Object.keys(TEXTFONTS).forEach(key=>{ const o=document.createElement('option'); o.value=key; o.textContent=TEXTFONTS[key].n; o.style.color='#111'; if((d.font||'tiro')===key)o.selected=true; sel.appendChild(o); });
-  sel.onchange=()=>{ d.font=sel.value; re(); }; w.appendChild(sel); return w; }
-const CHIPCOLORS={ gold:{n:'सुनौलो · Gold',c:C.goldHi}, teal:{n:'फिरोजी · Teal',c:'#6FE7DE'}, rose:{n:'गुलाबी · Rose',c:'#F2A6C9'}, mint:{n:'मिन्ट · Mint',c:'#8EE6A8'}, lavender:{n:'बैजनी · Lavender',c:'#C9B6F2'} };
-function highlightSelect(d,re){ const w=document.createElement('div'); w.className='field';
-  const l=document.createElement('label'); l.textContent='उप-शीर्षक हाइलाइट · Sub-header Highlight'; w.appendChild(l);
-  const sel=document.createElement('select'); sel.style.cssText="font-family:Mukta;font-size:15px;color:#F0E6D2;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:10px 11px;";
-  Object.keys(CHIPCOLORS).forEach(key=>{ const o=document.createElement('option'); o.value=key; o.textContent=CHIPCOLORS[key].n; o.style.color='#111'; if((d.highlightColor||'gold')===key)o.selected=true; sel.appendChild(o); });
-  sel.onchange=()=>{ d.highlightColor=sel.value; re(); }; w.appendChild(sel); return w; }
-function colorSelect(d,re,withMulti){ const w=document.createElement('div'); w.className='field';
-  const l=document.createElement('label'); l.textContent='रङ · Color'; w.appendChild(l);
-  const sel=document.createElement('select'); sel.style.cssText="font-family:Mukta;font-size:15px;color:#F0E6D2;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:10px 11px;";
-  if(withMulti){ const o=document.createElement('option'); o.value='multi'; o.textContent='रंगीन · Multi'; o.style.color='#111'; if((d.color||'multi')==='multi')o.selected=true; sel.appendChild(o); }
-  Object.keys(TEXTCOLORS).forEach(key=>{ const o=document.createElement('option'); o.value=key; o.textContent=TEXTCOLORS[key].n; o.style.color='#111'; if(d.color===key)o.selected=true; sel.appendChild(o); });
-  sel.onchange=()=>{ d.color=sel.value; re(); }; w.appendChild(sel); return w; }
-function photoUpload(d,re){ const w=document.createElement('div'); w.className='field';
-  const l=document.createElement('label'); l.textContent='तस्बिर · Photo'; w.appendChild(l);
+  const i=document.createElement(area?'textarea':'input'); if(area)i.rows=area; i.value=value||''; i.oninput=()=>oninput(i.value); wrap.appendChild(i); return wrap; }
+function selectField(label,opts,curVal,onchange){ const wrap=document.createElement('div'); wrap.className='field';
+  const l=document.createElement('label'); l.textContent=label; wrap.appendChild(l);
+  const sel=document.createElement('select'); sel.style.cssText="font-family:'EB Garamond';font-size:15px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:10px 11px;width:100%;";
+  opts.forEach(o=>{ const op=document.createElement('option'); op.value=o.v; op.textContent=o.n; op.style.color='#111'; if(o.v===curVal)op.selected=true; sel.appendChild(op); });
+  sel.onchange=()=>onchange(sel.value); wrap.appendChild(sel); return wrap; }
+function photoUpload(){ const wrap=document.createElement('div'); wrap.className='field';
+  const l=document.createElement('label'); l.textContent=STR[d.lang].photo; wrap.appendChild(l);
   const row=document.createElement('div'); row.style.cssText='display:flex;gap:8px;align-items:center;';
-  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.style.cssText='flex:1;font-size:13px;color:#F0E6D2;';
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.style.cssText='flex:1;font-size:13px;color:var(--ink);';
   inp.onchange=()=>{ const f=inp.files&&inp.files[0]; if(!f)return; const reader=new FileReader();
-    reader.onload=()=>{ const img=new Image(); img.onload=()=>{ d.photoImg=img; re(); }; img.src=reader.result; };
+    reader.onload=()=>{ const img=new Image(); img.onload=()=>{ d.photoImg=img; renderPreview(); }; img.src=reader.result; };
     reader.readAsDataURL(f); };
   row.appendChild(inp);
-  if(d.photoImg){ const rm=document.createElement('button'); rm.type='button'; rm.textContent='✕'; rm.title='हटाउनुहोस्';
-    rm.style.cssText='background:rgba(255,80,80,.15);border:1px solid rgba(255,80,80,.4);color:#F0E6D2;border-radius:8px;padding:8px 12px;cursor:pointer;';
-    rm.onclick=()=>{ d.photoImg=null; re(); }; row.appendChild(rm); }
-  w.appendChild(row); return w; }
-function buildPanel(k){ panel.innerHTML=''; const d=state[k];
-  const title=document.createElement('div'); title.className='sec-title'; title.textContent=LABELS[k]+' · सम्पादन'; panel.appendChild(title);
-  const re=()=>renderPreview();
-  if(k==='gyan'){ panel.appendChild(fld('शीर्षक',d.heading,v=>{d.heading=v;re();})); panel.appendChild(listEditor('बुँदाहरू',d.points,re,5)); panel.appendChild(fld('स्रोत',d.source,v=>{d.source=v;re();})); panel.appendChild(highlightSelect(d,re)); }
-  else if(k==='upaya'){ panel.appendChild(fld('समस्या',d.problem,v=>{d.problem=v;re();})); panel.appendChild(listEditor('उपाय चरणहरू',d.steps,re,5)); panel.appendChild(fld('नोट',d.note,v=>{d.note=v;re();})); panel.appendChild(highlightSelect(d,re)); }
-  else if(k==='prashna'){ panel.appendChild(fld('प्रश्न',d.question,v=>{d.question=v;re();},2)); panel.appendChild(fld('उत्तर',d.answer,v=>{d.answer=v;re();},4)); }
-  else if(k==='mantra'){ panel.appendChild(fld('मन्त्र (Enter ले लाइन तोड्नुहोस्)',d.mantra,v=>{d.mantra=v;re();},4)); panel.appendChild(fld('अर्थ',d.meaning,v=>{d.meaning=v;re();},4)); }
-  else if(k==='rashifal'){ panel.appendChild(fld('राशि',d.sign,v=>{d.sign=v;re();})); panel.appendChild(fld('भविष्यवाणी',d.prediction,v=>{d.prediction=v;re();},4)); panel.appendChild(listEditor('संकेत',d.keywords,re,4)); }
-  else if(k==='tathya'){ panel.appendChild(fld('अंक/संख्या',d.number,v=>{d.number=v;re();})); panel.appendChild(fld('शीर्षक',d.heading,v=>{d.heading=v;re();})); panel.appendChild(fld('तथ्य',d.fact,v=>{d.fact=v;re();},4)); }
-  else if(k==='jeevan'){ panel.appendChild(fld('शीर्षक',d.title,v=>{d.title=v;re();})); panel.appendChild(fontSelect(d,re)); panel.appendChild(colorSelect(d,re,true)); panel.appendChild(listEditor('वाक्यहरू / सत्यहरू',d.lines,re,6)); panel.appendChild(fld('निष्कर्ष (सार)',d.closing,v=>{d.closing=v;re();},2)); }
-  else if(k==='prerana'){ panel.appendChild(fld('शीर्षक',d.title,v=>{d.title=v;re();})); panel.appendChild(fontSelect(d,re)); panel.appendChild(colorSelect(d,re,false)); panel.appendChild(fld('विचार (अनुच्छेद)',d.body,v=>{d.body=v;re();},6)); panel.appendChild(fld('लेखक/स्रोत',d.author,v=>{d.author=v;re();})); }
-  else if(k==='bhanai'){ panel.appendChild(photoUpload(d,re)); panel.appendChild(fld('नाम (व्यक्ति/पात्र)',d.name,v=>{d.name=v;re();})); panel.appendChild(fontSelect(d,re)); panel.appendChild(colorSelect(d,re,false)); panel.appendChild(fld('मुख्य भनाइ',d.statement,v=>{d.statement=v;re();},4)); panel.appendChild(fld('थप विचार (वैकल्पिक)',d.statement2,v=>{d.statement2=v;re();},2)); }
-  else if(k==='gita'){ panel.appendChild(fld('सन्दर्भ',d.ref,v=>{d.ref=v;re();})); panel.appendChild(fld('श्लोक',d.shloka,v=>{d.shloka=v;re();},4)); panel.appendChild(fld('अर्थ',d.meaning,v=>{d.meaning=v;re();},3)); panel.appendChild(fld('शिक्षा',d.lesson,v=>{d.lesson=v;re();},2)); }
-  else if(k==='quiz'){ panel.appendChild(quizEditor(d,re)); }
+  if(d.photoImg){ const rm=document.createElement('button'); rm.type='button'; rm.textContent=STR[d.lang].remove;
+    rm.style.cssText='background:rgba(255,80,80,.15);border:1px solid rgba(255,80,80,.4);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;';
+    rm.onclick=()=>{ d.photoImg=null; buildPanel(); renderPreview(); }; row.appendChild(rm); }
+  wrap.appendChild(row); return wrap; }
+
+function buildPanel(){ panel.innerHTML=''; const S=STR[d.lang];
+  panel.appendChild(selectField(S.lang,[{v:'en',n:'English'},{v:'ne',n:'नेपाली'}],d.lang,v=>{ d.lang=v; buildPanel(); renderPreview(); applyUIStrings(); }));
+  panel.appendChild(selectField(S.format,[{v:'916',n:'9:16 (Story/Reel)'},{v:'11',n:'1:1 (Feed)'}],d.format,v=>{ d.format=v; renderPreview(); document.getElementById('btnVid').style.display=(d.format==='11')?'none':''; }));
+  (function(){ const wrap=document.createElement('div'); wrap.className='field'; wrap.style.cssText='flex-direction:row;align-items:center;gap:8px;';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=(d.showSafeGuide!==false); cb.style.cssText='width:18px;height:18px;accent-color:var(--accent);';
+    cb.onchange=()=>{ d.showSafeGuide=cb.checked; renderPreview(); };
+    const l=document.createElement('label'); l.textContent='Show Safe Zone guide (editor only)'; l.style.cssText='color:var(--accent);font-size:12px;';
+    wrap.appendChild(cb); wrap.appendChild(l); panel.appendChild(wrap); })();
+  panel.appendChild(photoUpload());
+  panel.appendChild(fld(S.name,d.name,v=>{d.name=v;renderPreview();}));
+  panel.appendChild(selectField(S.font,Object.keys(TEXTFONTS).map(k=>({v:k,n:TEXTFONTS[k].n})),d.font,v=>{d.font=v;renderPreview();}));
+  panel.appendChild(selectField(S.color,Object.keys(TEXTCOLORS).map(k=>({v:k,n:TEXTCOLORS[k].n})),d.color,v=>{d.color=v;renderPreview();}));
+  panel.appendChild(fld(S.quote1,d.statement,v=>{d.statement=v;renderPreview();},4));
+  panel.appendChild(fld(S.quote2,d.statement2,v=>{d.statement2=v;renderPreview();},2));
 }
-
-/* ============================ PNG ============================ */
-document.getElementById('btnPng').onclick=()=>{ try{
-  if(activeType==='carousel'){ renderCaro(curSlide); } else { renderPreview(); }
-  const name='vidhi-chakra-'+activeType+'.png';
-  cv.toBlob(b=>{ if(b) openImageSaver(b,name,'image/png','png'); else pngError('तस्बिर encode हुन सकेन'); }, 'image/png');
-  }catch(e){ pngError((e&&e.message)||String(e)); } };
-function pngError(msg){ modal.classList.add('on'); vbarwrap.style.display='none'; vpreview.style.display='none'; vimg.style.display='none'; vsave.style.display='none'; vdl.style.display='none'; vtitle.textContent='सेभ त्रुटि'; vstatus.textContent='तस्बिर बनाउन सकिएन: '+msg; }
-
-/* ============================ VIDEO ============================ */
-const modal=document.getElementById('vmodal');
-const vbar=document.getElementById('vbar'),vstatus=document.getElementById('vstatus'),vtitle=document.getElementById('vtitle');
-const vpreview=document.getElementById('vpreview'),vsave=document.getElementById('vsave'),vdl=document.getElementById('vdl'),vclose=document.getElementById('vclose');
-const vimg=document.getElementById('vimg'),vbarwrap=document.getElementById('vbarwrap');
-vclose.onclick=()=>{ modal.classList.remove('on'); try{vpreview.pause();}catch(e){} };
-function openImageSaver(blob,name,mime,ext){ if(lastUrl){URL.revokeObjectURL(lastUrl);lastUrl=null;}
-  lastBlob=blob; lastMime=mime||'image/png'; lastExt=ext||'png'; lastUrl=URL.createObjectURL(blob);
-  modal.classList.add('on'); vbarwrap.style.display='none'; vpreview.style.display='none';
-  vimg.src=lastUrl; vimg.style.display='block';
-  vtitle.textContent='तस्बिर तयार छ! ('+(blob.size/1048576).toFixed(1)+' MB)';
-  vstatus.textContent=isIOS?'👇 तस्बिर थिचिराख्नुहोस् → "Save to Photos" — वा Share थिच्नुहोस्':'⬇️ तलको बटनबाट डाउनलोड गर्नुहोस्';
-  vsave.style.display='block'; vsave.textContent='📲 Share गरेर सेभ';
-  vdl.href=lastUrl; vdl.download=name; vdl.textContent='⬇️ डाउनलोड / सेभ'; vdl.style.display='block'; }
-
-function getBg(type){ if(bgCache[type]) return bgCache[type]; const oc=document.createElement('canvas'); oc.width=W; oc.height=H9; paintBase(oc.getContext('2d'),W,H9,type); bgCache[type]=oc; return oc; }
-function drawVideoFrame(type,tSec,dur){ ctxRef=vctx; const card=CARDS[type]; vctx.clearRect(0,0,W,H9);
-  const zoom=1+0.04*(tSec/dur); const bg=getBg(type); vctx.save(); vctx.translate(W/2,H9*0.46); vctx.scale(zoom,zoom); vctx.translate(-W/2,-H9*0.46); vctx.drawImage(bg,0,0); vctx.restore();
-  if(card.isQuiz){ drawQuizVideo(type,tSec,dur); }
-  else { const reveal=clamp((tSec-0.1)/0.5,0,1); const dy=(1-reveal)*36; const paper=(type==='jeevan'||type==='prerana'||type==='bhanai'); let tf=paper?0.085:0.12, bf=paper?0.10:0.15; if(type==='bhanai'){tf=0.05;bf=0.075;} fitAndRender(vctx,W,H9,tf,bf,(s)=>card.build(vctx,state[type],s),{reveal,dy,top:(type==='jeevan')}); }
-  footer(vctx,W,H9,(type==='jeevan'||type==='prerana'||type==='bhanai')); }
-function quizTiming(d){ const qs=(d.questions||[]).slice(0,5); const intro=1.0; const wins=qs.map(q=>0.5+Math.max(2,q.time||5)+1.3); const total=intro+wins.reduce((a,b)=>a+b,0); return {qs,n:qs.length,intro,wins,dur:Math.min(70,total)}; }
-function drawQuizVideo(type,t,dur){ const d=state[type]; const{qs,intro,wins}=quizTiming(d);
-  if(t<intro){ const a=clamp(t/0.5,0,1); fitAndRender(vctx,W,H9,0.12,0.15,(s)=>assemble([
-    [{gap:0,h:130*s,draw:(cx,y)=>chakra(vctx,cx,y+65*s,65*s,true)}],
-    [heroBlock(vctx,'सनातन क्विज!',s,76,40,0.84,C.hero)] ]),{reveal:a,dy:(1-a)*36}); return; }
-  let local=t-intro, acc=0, qi=0;
-  for(qi=0; qi<wins.length; qi++){ if(local<acc+wins[qi]) break; acc+=wins[qi]; }
-  if(qi>=wins.length) qi=wins.length-1;
-  const into=local-acc; const sel=Math.max(2,(qs[qi]&&qs[qi].time)||5);
-  const slide=clamp(into/0.4,0,1); const countStart=0.5, countEnd=countStart+sel;
-  let reveal=0, countdown=null, countFrac=0;
-  if(into<countEnd){ countdown=Math.max(1,Math.ceil(countEnd-into)); countFrac=clamp((into-countStart)/sel,0,1); if(into<countStart){ countdown=Math.ceil(sel); countFrac=0; } }
-  else { reveal=clamp((into-countEnd)/0.4,0,1); }
-  fitAndRender(vctx,W,H9,0.12,0.15,(s)=>quizFrame(vctx,d,s,{qi,reveal,countdown,countFrac}),{reveal:slide,dy:(1-slide)*30}); }
-let lastBlob=null,lastUrl=null,lastMime='video/mp4',lastExt='mp4';
-async function pickCodec(){ if(!('VideoEncoder'in window))return null;
-  for(const codec of ['avc1.640028','avc1.42E028','avc1.4D0028','avc1.640020','avc1.42001f']){
-    try{ const{supported}=await VideoEncoder.isConfigSupported({codec,width:W,height:H9,bitrate:6e6,framerate:30}); if(supported)return codec; }catch(e){} }
-  return null; }
-function timeout(ms,msg){ return new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg||'timeout')),ms)); }
-
-document.getElementById('btnVid').onclick=async()=>{ const type=activeType;
-  modal.classList.add('on'); vpreview.style.display='none'; vsave.style.display='none'; vdl.style.display='none';
-  vimg.style.display='none'; vbarwrap.style.display='block'; vsave.textContent='📲 Save / Share'; vdl.textContent='⬇️ डाउनलोड (फोनमा सेभ)';
-  vtitle.textContent='भिडियो बन्दैछ…'; vstatus.textContent='तयारी हुँदैछ…'; vbar.style.width='0%';
-  lastBlob=null; if(lastUrl){URL.revokeObjectURL(lastUrl);lastUrl=null;}
-  const fps=30; const dur=CARDS[type].isQuiz?quizTiming(state[type]).dur:8; const totalFrames=Math.round(dur*fps);
-  try{ const codec=await pickCodec(); if(codec){ await encodeMP4(type,codec,fps,totalFrames); } else { await encodeWebM(type,fps,dur); } finishVideo(); }
-  catch(err){ vtitle.textContent='त्रुटि भयो'; vstatus.textContent='भिडियो बनाउन सकिएन: '+(err&&err.message||err)+'. फेरि प्रयास गर्नुहोस्।'; } };
-
-async function encodeMP4(type,codec,fps,totalFrames){
-  const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H9,frameRate:fps},fastStart:'in-memory'});
-  let encErr=null; const encoder=new VideoEncoder({output:(ch,m)=>muxer.addVideoChunk(ch,m),error:e=>{encErr=e;}});
-  encoder.configure({codec,width:W,height:H9,bitrate:6e6,framerate:fps,avc:{format:'avc'}});
-  for(let i=0;i<totalFrames;i++){ if(encErr)throw encErr;
-    drawVideoFrame(type,i/fps,totalFrames/fps);
-    const frame=new VideoFrame(vcv,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});
-    encoder.encode(frame,{keyFrame:i%60===0}); frame.close();
-    let waited=0; while(encoder.encodeQueueSize>20&&waited<2000){ await sleep(8); waited+=8; }
-    if(i%6===5) await sleep(0);
-    if(i%4===0){ vbar.style.width=Math.round(i/totalFrames*88)+'%'; vstatus.textContent='फ्रेम '+i+' / '+totalFrames; } }
-  vstatus.textContent='अन्तिम रूप दिँदै…'; vbar.style.width='94%';
-  await Promise.race([encoder.flush(),timeout(20000,'encoder finalize timeout')]); if(encErr)throw encErr;
-  muxer.finalize(); lastMime='video/mp4'; lastExt='mp4'; lastBlob=new Blob([muxer.target.buffer],{type:'video/mp4'}); }
-
-async function encodeWebM(type,fps,dur){ vstatus.textContent='WebM mode (fallback)…';
-  const stream=vcv.captureStream(fps); let mime='video/webm;codecs=vp9'; if(!MediaRecorder.isTypeSupported(mime))mime='video/webm;codecs=vp8'; if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
-  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6e6}); const chunks=[]; rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-  const done=new Promise(res=>rec.onstop=res); rec.start(); const t0=performance.now();
-  await new Promise(res=>{ function step(){ const t=(performance.now()-t0)/1000; if(t>=dur){res();return;} drawVideoFrame(type,t,dur); vbar.style.width=Math.round(t/dur*88)+'%'; requestAnimationFrame(step); } step(); });
-  rec.stop(); await done; lastMime=mime; lastExt='webm'; lastBlob=new Blob(chunks,{type:mime}); }
-
-function finishVideo(){ vbar.style.width='100%'; lastUrl=URL.createObjectURL(lastBlob);
-  vtitle.textContent='भिडियो तयार छ! ✅'; vstatus.textContent=(lastExt==='mp4'?'MP4':'WebM')+' · '+(lastBlob.size/1048576).toFixed(1)+' MB — '+platformHint('video');
-  vpreview.src=lastUrl; vpreview.style.display='block'; vpreview.play().catch(()=>{});
-  vdl.href=lastUrl; vdl.download='vidhi-chakra-'+activeType+'.'+lastExt; vdl.textContent='⬇️ डाउनलोड (फोनमा सेभ)'; vdl.style.display='block'; vsave.style.display='block'; }
-vsave.onclick=async()=>{ if(!lastBlob)return;
-  const isImg=(lastExt==='jpg'||lastExt==='png');
-  const file=new File([lastBlob],'vidhi-chakra-'+activeType+'.'+lastExt,{type:lastMime});
-  // Try Share API directly (skip canShare — it's overly restrictive on some iOS versions)
-  if(navigator.share){
-    try{
-      await navigator.share({files:[file],title:'विधि चक्र'});
-      vstatus.textContent='✅ Share भयो — "Save Image"/"Photos" छान्नुहोस् यदि सेभ गरिएको छैन भने।';
-      return;
-    }catch(e){
-      if(e&&e.name==='AbortError'){ vstatus.textContent='रद्द भयो। फेरि Share थिच्नुहोस् वा माथिको तस्बिर लामो थिच्नुहोस्।'; return; }
-      // share threw (not abort) — fall through to data-url download
-    }
-  }
-  // Fallback: data URL download — works on Android; on iOS opens in Safari where user can save
-  try{
-    const reader=new FileReader(); reader.readAsDataURL(lastBlob);
-    reader.onload=()=>{ const dl=document.createElement('a'); dl.href=reader.result; dl.download='vidhi-chakra-'+activeType+'.'+lastExt; document.body.appendChild(dl); dl.click(); document.body.removeChild(dl); };
-    vstatus.textContent=isIOS?'⚠️ Safari मा खोल्नुहोस् र माथिको तस्बिर लामो थिच्नुहोस् → "Save to Photos"।':'⬇️ डाउनलोड सुरु भयो — Gallery/Downloads मा हेर्नुहोस्।';
-  }catch(e){ vstatus.textContent='⚠️ माथिको तस्बिर लामो थिच्नुहोस् → "Save to Photos"।'; }
-};
+function applyUIStrings(){ const S=STR[d.lang]; document.documentElement.lang=(d.lang==='ne'?'ne':'en');
+  document.title='Sanatan Dharma Tok · Bhanai Card Maker'; document.getElementById('pageName').textContent='Sanatan Dharma Tok';
+  document.getElementById('pageTag').textContent=d.lang==='ne'?'भनाइ · Quote Card Maker':'Bhanai · Quote Card Maker';
+  document.getElementById('btnPng').textContent=S.png; document.getElementById('btnVid').textContent=S.vid;
+  document.getElementById('toolsHead').textContent=S.toolsHead;
+  document.getElementById('btnPrompt').textContent=S.prompt; document.getElementById('btnPaste').textContent=S.paste;
+  document.getElementById('btnCap').textContent=S.cap; document.getElementById('btnParse').textContent=S.parse;
+  ioBox.placeholder=S.placeholder; ioHint.textContent=S.hint; document.getElementById('noteP').textContent=S.note;
+  document.getElementById('vclose').textContent=S.close; }
 
 /* ============================ CONTENT TOOLS ============================ */
 const ioBox=document.getElementById('ioBox'),ioHint=document.getElementById('ioHint');
 function copy(text,msg){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>flash(msg)).catch(()=>fbCopy(text,msg)); } else fbCopy(text,msg); }
 function fbCopy(text,msg){ const ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;top:-1000px;opacity:0;'; document.body.appendChild(ta); ta.focus(); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); flash(msg); }
-function flash(m){ ioHint.textContent=m; setTimeout(()=>ioHint.textContent='सुझाव: AI को जवाफ बाकसमा टाँसेर Smart Paste थिच्नुहोस्।',2600); }
-document.getElementById('btnPrompt').onclick=()=>{ if(activeType==='carousel'){ copy(caroPrompt(),'✅ AI Prompt कपी भयो — ChatGPT/Gemini मा टाँस्नुहोस्।'); return; } copy(CARDS[activeType].prompt(state[activeType]),'✅ AI Prompt कपी भयो — ChatGPT/Gemini मा टाँस्नुहोस्।'); };
-function doSmartParse(){
-  const txt=ioBox.value.trim(); if(!txt){flash('पहिले AI को जवाफ बाकसमा टाँस्नुहोस्।');return;}
+function flash(m){ ioHint.textContent=m; setTimeout(()=>ioHint.textContent=STR[d.lang].hint,2800); }
+
+function aiPrompt(){
+  return d.lang==='en'
+    ? `You are a devotional Sanatan Dharma content creator. Write a deep, quotable teaching attributed to a Hindu deity, sage, or scripture (e.g. Krishna, Shiva, Ram, Hanuman, a Rishi, the Bhagavad Gita, the Upanishads). Format exactly like this:\nName: <deity/sage/scripture — e.g. "Krishna, Bhagavad Gita">\nQuote: <main teaching, 1-3 sentences>\nQuote2: <optional follow-up thought, 1-2 sentences>`
+    : `तपाईं सनातन धर्मसम्बन्धी content creator हुनुहुन्छ। कुनै हिन्दू देवता, सन्त, वा शास्त्र (जस्तै कृष्ण, शिव, राम, हनुमान, कुनै ऋषि, श्रीमद्भगवद्गीता, उपनिषद) बाटको गहिरो भनाइ/उपदेश लेख्नुहोस्, ठीक यो ढाँचामा:\nनाम: <देवता/सन्त/शास्त्रको नाम — जस्तै "कृष्ण, भगवद्गीता">\nभनाइ: <मुख्य उपदेश, १-३ वाक्य>\nभनाइ२: <वैकल्पिक थप विचार, १-२ वाक्य>`; }
+
+function smartParse(t){ const out={}; const g=re=>{const m=t.match(re);return m?m[1].trim():''};
+  const Q2='(?:Quote\\s*2|Quote2|Reflection|Follow[\\s-]?up|Thought|भनाइ\\s*२|भनाइ2|प्रतिबिम्ब|थप\\s*विचार|थप)';
+  out.name=g(/(?:Name|नाम)\s*:(.*)/i);
+  out.statement2=g(new RegExp(Q2+'\\s*:(.*)','i'));
+  const bm=t.match(new RegExp('(?:Quote|भनाइ)\\s*:([\\s\\S]*?)(?:'+Q2+'\\s*:|$)','i'));
+  if(bm) out.statement=bm[1].trim();
+  return out; }
+
+function caption(){
+  return d.lang==='en'
+    ? `${d.name||''} 🙏\n\n"${d.statement||''}"\n\n${d.statement2?d.statement2+'\n\n':''}Save this teaching. Follow Sanatan Dharma Tok for more.\n\n#SanatanDharmaTok #SanatanDharma #Krishna #BhagavadGita #VedicWisdom #Bhakti`
+    : `${d.name||''} 🙏\n\n"${d.statement||''}"\n\n${d.statement2?d.statement2+'\n\n':''}मन छुने लाग्यो भने Save गर्नुहोस्। थप उपदेशका लागि Follow गर्नुहोस्।\n\n#SanatanDharmaTok #सनातनधर्म #भगवद्गीता #भक्ति`; }
+
+document.getElementById('btnPrompt').onclick=()=>copy(aiPrompt(),STR[d.lang].promptCopied);
+document.getElementById('btnCap').onclick=()=>copy(caption(),STR[d.lang].capCopied);
+function doSmartParse(){ const txt=ioBox.value.trim(); if(!txt){flash(STR[d.lang].fillFirst);return;}
   try{ const clean=txt.replace(/\*\*/g,'').replace(/__/g,'').replace(/^\s*#+\s*/gm,'').replace(/^\s*[-•]\s+/gm,'');
-    if(activeType==='carousel'){ const parsed=caroParse(clean);
-      const got=(parsed.hook&&parsed.hook.trim())||(parsed.slides&&parsed.slides.length);
-      if(got){ if(parsed.hook)caroState.hook=parsed.hook; if(parsed.slides&&parsed.slides.length)caroState.slides=parsed.slides.slice(0,8);
-        buildCaroPanel(); renderCaro(0); flash('✅ क्यारौसेल भरियो!'); }
-      else { flash('ढाँचा नमिल्यो — "AI Prompt कपी" को ढाँचामा जवाफ छ कि जाँच्नुहोस्।'); }
-      return; }
-    const parsed=CARDS[activeType].parse(clean);
-    const got=Object.keys(parsed).some(k=>{const v=parsed[k]; return Array.isArray(v)?v.length:(v&&String(v).trim());});
-    if(got){ state[activeType]=Object.assign(state[activeType],parsed); buildPanel(activeType); renderPreview(); flash('✅ फिल्डहरू भरियो!'); }
-    else { flash('ढाँचा नमिल्यो — "AI Prompt कपी" को ढाँचामा जवाफ छ कि जाँच्नुहोस्।'); }
-  }catch(e){ flash('पार्स गर्न सकिएन — ढाँचा मिलाएर फेरि टाँस्नुहोस्।'); } }
+    const parsed=smartParse(clean);
+    const got=(parsed.name&&parsed.name.trim())||(parsed.statement&&parsed.statement.trim());
+    if(got){ Object.assign(d,parsed); buildPanel(); renderPreview(); flash(STR[d.lang].filled); }
+    else flash(STR[d.lang].noMatch);
+  }catch(e){ flash(STR[d.lang].noMatch); } }
 document.getElementById('btnParse').onclick=doSmartParse;
 document.getElementById('btnPaste').onclick=doSmartParse;
-// auto-parse shortly after a paste, so it "just works"
-ioBox.addEventListener('paste',()=>{ setTimeout(()=>{ if(ioBox.value.trim().length>12) doSmartParse(); },120); });
-document.getElementById('btnCap').onclick=()=>{ if(activeType==='carousel'){ copy(caroCaption(),'✅ Caption कपी भयो — Facebook मा टाँस्नुहोस्।'); return; } copy(CARDS[activeType].caption(state[activeType]),'✅ Caption कपी भयो — Facebook मा टाँस्नुहोस्।'); };
-document.getElementById('btnReel').onclick=()=>{ if(activeType==='carousel')return; const d=state[activeType];
-  const topic=d.heading||d.question||d.sign||d.problem||d.ref||LABELS[activeType];
-  copy(`तपाईं नेपाली भाइरल reel स्क्रिप्ट लेखक हुनुहुन्छ। "${topic}" विषयमा ३० सेकेन्डको बोल्ने स्क्रिप्ट नेपालीमा लेख्नुहोस्:\n\n१. HOOK (पहिलो ३ सेकेन्ड):\n२. BODY (मुख्य कुरा):\n३. CTA (Follow/Comment/Save):\n४. ON-SCREEN TEXT:\n५. ३ वैकल्पिक HOOK:\n\nजोशिलो, आत्मीय स्वरमा।`,'✅ Reel Script prompt कपी भयो — AI मा टाँस्नुहोस्।'); };
+ioBox.addEventListener('paste',()=>{ setTimeout(()=>{ if(ioBox.value.trim().length>8) doSmartParse(); },120); });
 
-/* ============================ CAROUSEL (1:1) ============================ */
-const caroState={hook:'घरमा सुख-शान्ति ल्याउने ५ वैदिक उपाय',slides:['मुख्य ढोकामा स्वस्तिक र शुभ-लाभ लेख्नुहोस्।','बिहान शंख वा घण्टी बजाउनुहोस् — नकारात्मक ऊर्जा हट्छ।','तुलसीको बिरुवा घरको आँगनमा राख्नुहोस्।','साँझ घरमा घिउको दीप बाल्नुहोस्।','शुक्रबार लक्ष्मीको पूजा गर्नुहोस्।']};
-function caroPrompt(){ return `तपाईं नेपाली ज्योतिषी/content creator हुनुहुन्छ। फेसबुक/इन्स्टाग्रामका लागि "क्यारौसेल" (slide post) बनाउनुहोस्, यो ढाँचामा:\nHook: <आकर्षक पहिलो वाक्य — जस्तै "घरमा सुख-शान्ति ल्याउने ५ उपाय">\nबुँदा: <slide १ को जानकारी, १-२ वाक्य>\nबुँदा: <slide २>\nबुँदा: <slide ३>\nबुँदा: <slide ४>\nबुँदा: <slide ५ — ३ देखि ८ सम्म राख्न सक्नुहुन्छ>`; }
-function caroParse(t){ const d={slides:[]}; t.split('\n').forEach(l=>{ const[k,...r]=l.split(':'); const v=r.join(':').trim(); if(!v)return;
-  if(/hook/i.test(k))d.hook=v; else if(/बुँदा|बुदा|point|slide/i.test(k))d.slides.push(v); }); return d; }
-function caroCaption(){ return `${caroState.hook} 🪔\n\n${caroState.slides.map((p,i)=>(DEV[i]||i+1)+'. '+p).join('\n')}\n\nस्वाइप गरेर हेर्नुहोस् ➡️ कुन बुँदा सबैभन्दा उपयोगी लाग्यो? Comment 👇 Follow र Save गर्न नबिर्सनुहोस्।\n\n#विधिचक्र #VidhiChakra #SanatanDharma #Nepal #VedicWisdom`; }
-const frameWrap=document.getElementById('frameWrap'); let curSlide=0;
-function showCarousel(on){ if(on){ frameWrap.className='frame r11'; cv.height=H1; panel.innerHTML=''; document.getElementById('btnVid').style.display='none'; buildCaroPanel(); renderCaro(0); panel.scrollIntoView({behavior:'smooth',block:'nearest'}); }
-  else { frameWrap.className='frame r916'; cv.height=H9; document.getElementById('btnVid').style.display=''; } }
-function buildCaroPanel(){ const t=document.createElement('div'); t.className='sec-title'; t.textContent='क्यारौसेल · १:१ slides'; panel.appendChild(t);
-  panel.appendChild(fld('Hook slide (पहिलो)',caroState.hook,v=>{caroState.hook=v;renderCaro(curSlide);}));
-  panel.appendChild(listEditor('Content slides (३–८)',caroState.slides,()=>renderCaro(curSlide),8));
-  const nav=document.createElement('div'); nav.className='btns';
-  const prev=document.createElement('button'); prev.className='btn ghost'; prev.textContent='‹ अघिल्लो'; prev.onclick=()=>renderCaro(curSlide-1);
-  const next=document.createElement('button'); next.className='btn ghost'; next.textContent='अर्को ›'; next.onclick=()=>renderCaro(curSlide+1);
-  nav.appendChild(prev); nav.appendChild(next); panel.appendChild(nav);
-  const dl=document.createElement('button'); dl.className='btn'; dl.textContent='📥 सबै slides डाउनलोड'; dl.onclick=downloadAllCaro; panel.appendChild(dl);
-  const hint=document.createElement('p'); hint.className='note'; hint.textContent='हरेक slide छुट्टै PNG बन्छ।'; panel.appendChild(hint); }
-function caroSlides(){ return [{kind:'hook'}].concat(caroState.slides.map((s,i)=>({kind:'pt',i,text:s}))).concat([{kind:'cta'}]); }
-function renderCaro(idx){ const all=caroSlides(); curSlide=clamp(idx,0,all.length-1); drawCaroSlide(ctx,all[curSlide],curSlide,all.length); }
-function drawCaroSlide(c,sl,idx,count){ ctxRef=c; c.clearRect(0,0,W,H1); paintBase(c,W,H1,'carousel');
-  if(sl.kind==='hook'){ fitAndRender(c,W,H1,0.12,0.15,(s)=>assemble([
-    [{gap:0,h:90*s,draw:(cx,y)=>chakra(c,cx,y+45*s,45*s,true)}],
-    [heroBlock(c,caroState.hook,s,80,44,0.84,C.hero,true)],
-    [{gap:38*s,h:32*s,draw:(cx,y)=>{ fLab(c,30*s); centerOne(c,'→ Swipe गर्नुहोस्',cx,y+26*s,C.gold); }}] ]),{}); }
-  else if(sl.kind==='pt'){ fitAndRender(c,W,H1,0.12,0.15,(s)=>assemble([
-    [{gap:0,h:150*s,draw:(cx,y)=>{ fDev(c,160*s); const t=DEV[sl.i]||sl.i+1; const w=c.measureText(t).width;
-      c.save();c.shadowColor='rgba(240,207,107,.5)';c.shadowBlur=30;c.fillStyle=C.goldHi;c.textAlign='left';c.fillText(t,cx-w/2,y+122*s);c.restore(); }}],
-    [ruleBlock(s,30*s)], [heroBlock(c,sl.text,s,56,34,0.86,C.hero)] ]),{}); }
-  else { fitAndRender(c,W,H1,0.12,0.15,(s)=>{ const acts=['👍 Like','💬 Comment','🔖 Save','↗️ Share','➕ Follow'];
-    const parts=[ [{gap:0,h:90*s,draw:(cx,y)=>chakra(c,cx,y+45*s,45*s,true)}], [heroBlock(c,'मन पर्‍यो? 🙏',s,72,40)] ];
-    acts.forEach((a,i)=>parts.push([{gap:i?14*s:30*s,h:54*s,draw:(cx,y)=>{ fLab(c,46*s,600); centerOne(c,a,cx,y+40*s,C.goldHi); }}]));
-    parts.push([{gap:34*s,h:44*s,draw:(cx,y)=>{ fEng(c,34*s); centerOne(c,'@vidhichakra',cx,y+34*s,C.gold); }}]);
-    return assemble(parts); },{}); }
-  footer(c,W,H1);
-  c.save(); const n=count,gap=26,x0=W/2-(n-1)*gap/2,yy=H1-40; for(let i=0;i<n;i++){ c.beginPath(); c.fillStyle=i===idx?C.goldHi:'rgba(212,175,55,.3)'; c.arc(x0+i*gap,yy,i===idx?7:5,0,Math.PI*2); c.fill(); } c.restore(); }
-async function downloadAllCaro(){ const all=caroSlides(); for(let i=0;i<all.length;i++){ drawCaroSlide(ctx,all[i],i,all.length); await sleep(60);
-  const a=document.createElement('a'); a.download='vidhi-carousel-'+(i+1)+'.png'; a.href=cv.toDataURL('image/png'); a.click(); await sleep(180); } renderCaro(curSlide); }
+/* ============================ EXPORT (PNG + MP4) — proven pattern ============================ */
+const modal=document.getElementById('vmodal');
+const vpreview=document.getElementById('vpreview'),vsave=document.getElementById('vsave'),vdl=document.getElementById('vdl'),vclose=document.getElementById('vclose');
+const vimg=document.getElementById('vimg'),vbarwrap=document.getElementById('vbarwrap'),vbar=document.getElementById('vbar');
+const vtitle=document.getElementById('vtitle'),vstatus=document.getElementById('vstatus');
+let lastBlob=null,lastUrl=null,lastMime='image/png',lastExt='png';
+
+function openImageSaver(blob,name,mime,ext){ if(lastUrl){URL.revokeObjectURL(lastUrl);lastUrl=null;}
+  lastBlob=blob; lastMime=mime||'image/png'; lastExt=ext||'png'; lastUrl=URL.createObjectURL(blob);
+  const S=STR[d.lang];
+  modal.classList.add('on'); vbarwrap.style.display='none'; vpreview.style.display='none';
+  vimg.src=lastUrl; vimg.style.display='block';
+  vtitle.textContent=S.imgReady+' ('+(blob.size/1048576).toFixed(2)+' MB)';
+  vstatus.textContent=isIOS?S.longPressIOS:S.tapDL;
+  vsave.style.display='block'; vsave.textContent=S.saveBtn;
+  vdl.href=lastUrl; vdl.download=name; vdl.textContent=S.dl; vdl.style.display='block'; }
+
+document.getElementById('btnPng').onclick=()=>{ try{
+  renderPreview(true); const name='sdt-bhanai.png';
+  cv.toBlob(b=>{ if(b) openImageSaver(b,name,'image/png','png'); }, 'image/png');
+  }catch(e){ flash((e&&e.message)||String(e)); } };
+
+vclose.onclick=()=>{ modal.classList.remove('on'); try{vpreview.pause();}catch(e){} };
+
+vsave.onclick=async()=>{ if(!lastBlob)return; const S=STR[d.lang];
+  const file=new File([lastBlob],'sdt-bhanai.'+lastExt,{type:lastMime});
+  if(navigator.share){
+    try{ await navigator.share({files:[file],title:'Sanatan Dharma Tok'}); vstatus.textContent=S.shareOK; return; }
+    catch(e){ if(e&&e.name==='AbortError'){ vstatus.textContent=S.shareCancel; return; } }
+  }
+  try{
+    const reader=new FileReader(); reader.readAsDataURL(lastBlob);
+    reader.onload=()=>{ const a=document.createElement('a'); a.href=reader.result; a.download='sdt-bhanai.'+lastExt; document.body.appendChild(a); a.click(); document.body.removeChild(a); };
+    vstatus.textContent=isIOS?S.shareFailIOS:S.shareFailAndroid;
+  }catch(e){ vstatus.textContent=S.shareFailIOS; }
+};
+
+/* ---- video export (WebCodecs + mp4-muxer, proven iOS-safe pattern) ---- */
+function timeout(ms,msg){ return new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg||'timeout')),ms)); }
+async function pickCodec(){ if(!window.VideoEncoder) return null;
+  const cands=['avc1.640028','avc1.4d4028','avc1.42E01E'];
+  for(const c of cands){ try{ const s=await VideoEncoder.isConfigSupported({codec:c,width:W,height:H9,bitrate:6e6,framerate:30});
+    if(s&&s.supported) return c; }catch(e){} } return null; }
+
+document.getElementById('btnVid').onclick=async()=>{ const S=STR[d.lang];
+  modal.classList.add('on'); vpreview.style.display='none'; vsave.style.display='none'; vdl.style.display='none';
+  vimg.style.display='none'; vbarwrap.style.display='block'; vsave.textContent=S.saveBtn; vdl.textContent=S.dl;
+  vtitle.textContent=S.saveTitle; vstatus.textContent=S.prep; vbar.style.width='0%';
+  lastBlob=null; if(lastUrl){URL.revokeObjectURL(lastUrl);lastUrl=null;}
+  const fps=30, dur=8, totalFrames=Math.round(dur*fps);
+  try{ const codec=await pickCodec(); if(codec){ await encodeMP4(codec,fps,totalFrames); } else { await encodeWebM(fps,dur); } finishVideo(); }
+  catch(err){ vtitle.textContent='Error'; vstatus.textContent=S.vidErr+(err&&err.message||err); } };
+
+async function encodeMP4(codec,fps,totalFrames){
+  const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H9,frameRate:fps},fastStart:'in-memory'});
+  const encoder=new VideoEncoder({ output:(chunk,meta)=>muxer.addVideoChunk(chunk,meta), error:e=>console.error(e) });
+  encoder.configure({codec,width:W,height:H9,bitrate:6e6,framerate:fps,avc:{format:'avc'}});
+  for(let i=0;i<totalFrames;i++){ const tSec=i/fps; drawVideoFrame(tSec,8);
+    const bitmap=await createImageBitmap(vcv); const frame=new VideoFrame(bitmap,{timestamp:Math.round(tSec*1e6)});
+    encoder.encode(frame,{keyFrame:i%30===0}); frame.close(); bitmap.close();
+    let waited=0; while(encoder.encodeQueueSize>20 && waited<2000){ await sleep(16); waited+=16; }
+    if(i%4===0){ vbar.style.width=Math.round(i/totalFrames*88)+'%'; } }
+  vstatus.textContent='…'; vbar.style.width='94%';
+  await Promise.race([encoder.flush(), timeout(20000,'flush timeout')]);
+  muxer.finalize(); lastMime='video/mp4'; lastExt='mp4'; lastBlob=new Blob([muxer.target.buffer],{type:'video/mp4'}); }
+
+async function encodeWebM(fps,dur){
+  const stream=vcv.captureStream(fps); const mime=(MediaRecorder.isTypeSupported('video/webm;codecs=vp9'))?'video/webm;codecs=vp9':'video/webm';
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6e6}); const chunks=[];
+  rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  const done=new Promise(res=>rec.onstop=res); rec.start();
+  const totalFrames=Math.round(dur*fps);
+  for(let i=0;i<totalFrames;i++){ const tSec=i/fps; drawVideoFrame(tSec,dur); await sleep(1000/fps);
+    if(i%4===0) vbar.style.width=Math.round(i/totalFrames*90)+'%'; }
+  rec.stop(); await done; lastMime=mime; lastExt='webm'; lastBlob=new Blob(chunks,{type:mime}); }
+
+function drawVideoFrame(tSec,dur){ vctx.clearRect(0,0,W,H9);
+  const zoom=1+0.04*(tSec/dur); const bg=getBg(H9); vctx.save(); vctx.translate(W/2,H9*0.46); vctx.scale(zoom,zoom); vctx.translate(-W/2,-H9*0.46); vctx.drawImage(bg,0,0); vctx.restore();
+  const reveal=clamp((tSec-0.1)/0.5,0,1); const dy=(1-reveal)*36; const sz=safeZone(W,H9);
+  fitAndRender(vctx,W,H9,sz.top/H9,sz.bottom/H9,(s)=>build(vctx,d,s,W,H9),{reveal,dy,cx:sz.cx}); footer(vctx,W,H9); }
+
+function finishVideo(){ const S=STR[d.lang]; vbar.style.width='100%'; lastUrl=URL.createObjectURL(lastBlob);
+  vtitle.textContent=S.vidReady; vstatus.textContent=(lastExt==='mp4'?'MP4':'WebM')+' · '+(lastBlob.size/1048576).toFixed(1)+' MB';
+  vpreview.src=lastUrl; vpreview.style.display='block'; vpreview.play().catch(()=>{});
+  vdl.href=lastUrl; vdl.download='sdt-bhanai.'+lastExt; vdl.textContent=S.dl; vdl.style.display='block'; vsave.style.display='block'; }
 
 /* ============================ INIT ============================ */
-async function preloadFonts(){ try{ await Promise.all([
-  document.fonts.load("400 80px 'Tiro Devanagari Sanskrit'"),
-  document.fonts.load("400 40px 'EB Garamond'"),
-  document.fonts.load("italic 400 40px 'EB Garamond'"),
-  document.fonts.load("700 40px 'Philosopher'"),
-  document.fonts.load("800 80px 'Mukta'"), document.fonts.load("700 40px 'Mukta'"), document.fonts.load("600 40px 'Mukta'"),
-  document.fonts.load("600 48px 'Baloo 2'"), document.fonts.load("400 48px 'Rozha One'"), document.fonts.load("700 48px 'Kalam'"), document.fonts.load("600 48px 'Khand'") ]); }catch(e){} if(document.fonts&&document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} } }
-async function init(){ await preloadFonts(); buildPanel(activeType); renderPreview(); setTimeout(()=>{ if(activeType!=='carousel') renderPreview(); else renderCaro(curSlide); },180); }
-if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+async function preload(){ try{ await Promise.all([
+  document.fonts.load("400 40px 'Tiro Devanagari Sanskrit'"), document.fonts.load("400 40px 'EB Garamond'"),
+  document.fonts.load("600 40px 'Mukta'"), document.fonts.load("600 48px 'Baloo 2'"),
+  document.fonts.load("400 48px 'Rozha One'"), document.fonts.load("700 48px 'Kalam'"), document.fonts.load("600 48px 'Khand'") ]); }catch(e){} }
+
+(async()=>{ await preload(); buildPanel(); applyUIStrings(); renderPreview(); })();
 
 })();
 
